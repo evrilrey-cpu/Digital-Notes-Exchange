@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Digital Notes Exchange (E-Library Platform)</title>
+<style>
+  /* Reset & base */
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background:#f5eee6;           /* warm paper */
+    color:#2b1b12;                 /* dark brown text */
+  }
+  a{color:inherit}
+  button{cursor:pointer}
+
+  /* Navbar */
+  nav{
+    position:fixed;top:0;left:0;right:0;
+    background:#4a2b19;           /* deep wood */
+    padding:10px;
+    display:flex;gap:12px;justify-content:center;
+    z-index:60;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+  }
+  nav button{
+    background:transparent;
+    color:#f5eee6;
+    border-radius:999px;
+    padding:8px 16px;
+    border:1px solid #f5eee6;
+    font-weight:700;
+    letter-spacing:.5px;
+  }
+  nav button:hover{
+    background:#f5eee6;
+    color:#4a2b19;
+  }
+
+  /* Header */
+  header{
+    margin-top:62px;
+    background:linear-gradient(90deg,#4a2b19,#7a4b2f); /* warm wood gradient */
+    color:#fdf7ef;
+    padding:10px 18px;
+    border-bottom-left-radius:10px;
+    border-bottom-right-radius:10px;
+    text-align:center;
+  }
+  header h1{font-size:1.9rem;letter-spacing:1px}
+
+  /* Hero / Home image */
+  .hero{
+    width:100%;max-height:360px;overflow:hidden;
+    background:#1f120b;           /* dark backdrop behind hero image */
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .hero .hero-img{
+    width:100%;height:200px;
+    background-size:cover;background-position:center;
+    border-radius:8px;margin:20px auto;
+    max-width:1200px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.45);
+  }
+  .hero .hero-text{
+    position:absolute;
+    color:#fdf7ef;
+    text-shadow:0 3px 12px rgba(0,0,0,0.8);
+    font-size:1.4rem;font-weight:600;
+    text-align:center;padding:0 10px;
+  }
+
+  /* Container */
+  .container{max-width:1200px;margin:25px auto;padding:0 18px}
+  section.card{
+    background:#ffffff;
+    padding:18px;border-radius:12px;margin-bottom:20px;
+    box-shadow:0 6px 18px rgba(43,27,18,0.12);
+  }
+
+  /* Book list */
+  .book-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:18px;
+  }
+  .book-card{
+    background:#fdf7ef;           /* creamy card */
+    border-radius:12px;
+    padding:10px;text-align:center;
+    box-shadow:0 6px 15px rgba(43,27,18,0.12);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .book-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 10px 22px rgba(43,27,18,0.18);
+  }
+  .book-card img{
+    width:110px;height:160px;object-fit:cover;
+    border-radius:8px;margin-top:10px;
+  }
+  .book-card h3{font-size:1.05rem;margin:10px 0 6px}
+  .book-card p{font-size:0.9rem;color:#5a4230;margin:6px 0}
+  .book-card .short{
+    font-style:italic;font-size:0.85rem;color:#8a6b4a;
+  }
+  .book-card .btns{
+    display:flex;gap:8px;justify-content:center;
+    margin-top:10px;flex-wrap:wrap;
+  }
+
+  /* Saved Offline badge */
+  .offline-badge{
+    position:absolute;
+    top:6px;
+    right:6px;
+    background:#9b7a4e;        /* warm brown */
+    color:#fff;
+    padding:3px 8px;
+    font-size:0.7rem;
+    border-radius:6px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.3);
+    z-index:10;
+  }
+
+  /* Buttons */
+  .btn{
+    background:#c08a3e;           /* warm gold */
+    color:#fff;
+    border:none;
+    padding:8px 10px;
+    border-radius:8px;
+    font-weight:700;
+  }
+  .btn.alt{
+    background:transparent;
+    color:#c08a3e;
+    border:2px solid #c08a3e;
+  }
+  .btn.small{padding:6px 8px;font-size:.85rem}
+  .btn:hover{
+    filter:brightness(1.08);
+  }
+
+  /* Forms */
+  input,textarea,select{
+    width:100%;padding:10px;border-radius:8px;
+    border:1px solid #d7c3aa;
+    margin:8px 0;outline:none;
+    background:#fff8ef;
+    color:#2b1b12;
+  }
+  input:focus,textarea:focus,select:focus{
+    border-color:#c08a3e;
+    box-shadow:0 0 0 2px rgba(192,138,62,0.2);
+  }
+  textarea{min-height:100px;resize:vertical}
+
+  /* Announcement card */
+  .announcement-card{
+    background:#fdf1dd;
+    border-left:5px solid #c08a3e;
+    padding:12px;border-radius:8px;margin-top:8px;
+  }
+  .announcement-title{font-weight:700;margin-bottom:4px}
+
+  /* Modal */
+  .modal{
+    position:fixed;left:0;right:0;top:0;bottom:0;
+    background:rgba(0,0,0,.55);
+    display:flex;align-items:center;justify-content:center;
+    z-index:120;
+  }
+  .modal.hidden{display:none}
+  .modal-box{
+    background:#fdf7ef;
+    padding:18px;border-radius:12px;
+    max-width:760px;width:95%;max-height:85vh;overflow:auto;
+    box-shadow:0 14px 40px rgba(0,0,0,0.6);
+  }
+  .modal-header{display:flex;justify-content:space-between;align-items:center}
+  .modal-body{margin-top:12px}
+
+  .chip{
+    display:inline-block;
+    padding:6px 10px;border-radius:999px;
+    border:1px solid #dec7aa;
+    margin:6px 6px 0 0;
+    background:#f8efe3;
+  }
+
+  /* Instructor list */
+  .instructor-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:14px;
+  }
+  .instructor-card{
+    background:#ffffff;
+    border-radius:12px;
+    padding:12px;
+    box-shadow:0 6px 18px rgba(43,27,18,0.12);
+  }
+  .instructor-card .top{display:flex;gap:12px;align-items:center}
+  .instructor-card img{
+    width:64px;height:64px;border-radius:50%;object-fit:cover;
+  }
+  .instructor-card h4{margin:0}
+  .instructor-details{
+    margin-top:10px;border-top:1px dashed #ead4bd;
+    padding-top:10px;display:none;
+  }
+  .instructor-details.open{display:block}
+  .subject{font-weight:700;margin-top:8px;color:#4a2b19}
+  .rec-list{margin-top:6px}
+  .rec-item{
+    display:flex;gap:10px;align-items:center;margin-bottom:8px;
+  }
+  .rec-item img{
+    width:42px;height:60px;object-fit:cover;border-radius:6px;
+  }
+  .meta{font-size:0.85rem;color:#7b5a3f}
+
+  /* TEAM SECTION */
+  .team-section{
+    margin-top:30px;
+    text-align:center;
+  }
+  .team-grid{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px;
+    margin-top:18px;
+  }
+  .team-card{
+    flex:1 1 220px;
+    max-width:260px;
+    background:#fdf7ef;
+    border-radius:12px;
+    padding:14px;
+    box-shadow:0 6px 15px rgba(43,27,18,0.12);
+    text-align:center;
+  }
+  .team-photo{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:8px;
+    border:3px solid #c08a3e;
+  }
+  .team-name{
+    font-weight:700;
+    margin-top:4px;
+  }
+  .team-role{
+    font-size:0.85rem;
+    color:#7b5a3f;
+    margin-top:2px;
+  }
+
+  /* Responsive */
+  @media(max-width:720px){
+    header h1{font-size:1.4rem}
+    .hero .hero-img{height:220px}
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navBar">
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('books')">Books</button>
+    <button onclick="showSection('announcements')">Announcements</button>
+    <button onclick="showSection('myLibrary')">My Library</button>
+    <button onclick="showSection('instructors')">Instructors</button>
+  </nav>
+
+  <!-- HEADER -->
+  <header></header>
+
+  <!-- HERO / HOME IMAGE -->
+  <div class="hero">
+    <div class="hero-img" id="heroImg"></div>
+    <div class="hero-text"></div>
+  </div>
+
+  <div class="container">
+    <!-- HOME SECTION -->
+    <section id="homeSection" class="card">
+      <h2>Home</h2>
+      <p style="margin-top:8px;color:#555;text-align:justify">
+        The project Digital Notes Exchange (E-Library Platform) was developed by Mikhaela Loren Banal, Necyl Jane Buenafe, and Evril Rey Sangual under the Bachelor of Science in Management Accounting program at Jose Rizal Memorial State University – Main Campus, Dapitan City. The project aims to establish a centralized online platform that allows students and faculty to upload, share, and access academic materials such as notes, e-books, and reviewers. It was designed to enhance learning accessibility, encourage academic collaboration, and promote sustainable digital practices within the university.
+        The E-Library Platform will serve as an online academic hub that students can access anytime and anywhere using an internet connection. It supports the university’s goal of digital transformation by reducing dependency on printed materials, thus promoting environmental sustainability. The platform also helps bridge learning gaps by providing students with instant access to study resources across various accounting and business subjects. Through this system, both students and instructors can share and retrieve materials conveniently and securely.
+      </p>
+
+      <!-- PROJECT TEAM -->
+      <div class="team-section">
+        <h3>Project Team</h3>
+        <div class="team-grid">
+          <div class="team-card">
+            <img src="images/mikhaela.jpg" alt="Mikhaela Loren E. Banal" class="team-photo">
+            <div class="team-name">Mikhaela Loren E. Banal</div>
+            <div class="team-role">Project Leader / Content Coordinator</div>
+          </div>
+          <div class="team-card">
+            <img src="images/evril.jpg" alt="Evril Rey V. Sangual" class="team-photo">
+            <div class="team-name">Evril Rey V. Sangual</div>
+            <div class="team-role">Assistant Project Leader / Technical Developer</div>
+          </div>
+          <div class="team-card">
+            <img src="images/necyl.jpg" alt="Necyl Jane A. Buenafe" class="team-photo">
+            <div class="team-name">Necyl Jane A. Buenafe</div>
+            <div class="team-role">Budget and Finance Officer</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKS SECTION -->
+    <section id="booksSection" class="card" style="display:none">
+      <h2>Books</h2>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+        <div style="flex:1;min-width:240px;">
+          <h3>Add Your Own Book</h3>
+          <input id="customTitle" placeholder="Book Title">
+          <input id="customAuthor" placeholder="Author Name">
+          <input id="customCover" placeholder="Cover Image URL (optional)">
+          <label style="font-size:0.85rem;color:#7b5a3f;margin-top:4px;display:block;">Attach PDF or Image (optional)</label>
+          <input id="customFile" type="file" accept="application/pdf,image/*">
+          <small class="meta">📎 Attachment is stored only for this browser session.</small>
+          <input id="customShort" placeholder="Short Context / Summary">
+          <select id="customCategory">
+            <option value="General">General</option>
+            <option value="Accounting">Accounting</option>
+            <option value="Science">Science</option>
+            <option value="Law">Law</option>
+            <option value="GE">GE</option>
+          </select>
+          <textarea id="customContent" placeholder="Full Book Content (you can later split into chapters)"></textarea>
+          <button class="btn" onclick="addCustomBook()">Add Book</button>
+        </div>
+
+        <div style="flex:1;min-width:260px;">
+          <h3>Search & Filter</h3>
+          <input id="searchInput" placeholder="Search by title or author">
+          <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="Accounting">Accounting</option>
+            <option value="Science">Science</option>
+            <option value="Law">Law</option>
+            <option value="GE">GE</option>
+          </select>
+          <div style="margin-top:10px">
+            <h4>Instructor recommended quick links</h4>
+            <div id="instructorQuick" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:18px">
+        Available Books
+        <button class="btn small" onclick="resetLibrary()" style="margin-left:10px;">
+          Reset to Default
+        </button>
+      </h3>
+      <div id="bookList" class="book-list" style="margin-top:12px"></div>
+    </section>
+
+    <!-- ANNOUNCEMENTS (READ-ONLY) -->
+    <section id="announcementsSection" class="card" style="display:none">
+      <h2>Instructor Book Recommendations</h2>
+      <p class="meta" style="margin-top:6px">
+        These recommendations are automatically generated from instructor profiles. Users cannot post announcements.
+      </p>
+      <div id="announcementList" style="margin-top:8px"></div>
+    </section>
+
+    <!-- MY LIBRARY -->
+    <section id="myLibrarySection" class="card" style="display:none">
+      <h2>My Library</h2>
+      <p class="meta" style="margin-top:6px">
+        Any book where you click <strong>"Add to Library"</strong> will appear here automatically.
+        Click <strong>"Read"</strong> to open and see its content immediately.
+      </p>
+      <div id="myLibraryContainer" class="book-list" style="margin-top:12px"></div>
+    </section>
+
+    <!-- INSTRUCTORS -->
+    <section id="instructorsSection" class="card" style="display:none">
+      <h2>Instructors</h2>
+      <p style="color:#555;margin-top:8px">
+        Click an instructor to expand their profile and see recommended book lineups grouped by subject.
+      </p>
+      <div class="instructor-grid" id="instructorGrid" style="margin-top:12px"></div>
+    </section>
+  </div>
+
+  <!-- LOGIN modal (optional demo only) -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header"><h3>Login</h3><button onclick="closeLogin()">Close</button></div>
+      <div class="modal-body">
+        <input id="username" placeholder="Username">
+        <input id="password" type="password" placeholder="Password">
+        <div style="margin-top:10px"><button class="btn" onclick="doLogin()">Login</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Read modal (no longer used, but kept just in case) -->
+  <div id="readModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="readTitle">Title</h3>
+          <div class="meta" id="readAuthor">Author</div>
+        </div>
+        <div>
+          <button class="btn small" onclick="closeRead()">Close</button>
+        </div>
+      </div>
+      <div class="modal-body" id="readBody"></div>
+      <div id="chapterEditor" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input id="newChapterTitle" placeholder="New chapter title (eg. Chapter 1)">
+        <textarea id="newChapterContent" placeholder="Chapter content..."></textarea>
+        <button class="btn" onclick="addChapter()">Add Chapter</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ========== Data initialization ==========
+let defaultBooks = [
+  // -------- GENERAL (10) --------
+  {
+    title: "The Great Gatsby",
+    author: "F. Scott Fitzgerald",
+    cover: "https://picsum.photos/100/150?random=1",
+    short: "A story of love, wealth, and tragedy in 1920s America.",
+    category: "General",
+    readOnly: true,
+    chapters: [
+      { title: "Chapter 1", content: "In my younger and more vulnerable years..." },
+      { title: "Chapter 2", content: "About half way between West Egg and New York..." }
+    ]
+  },
+  {
+    title: "To Kill a Mockingbird",
+    author: "Harper Lee",
+    cover: "https://picsum.photos/100/150?random=2",
+    short: "A young girl discovers the moral complexity of her town.",
+    category: "General",
+    readOnly: true,
+    chapters: [
+      { title: "Chapter 1", content: "When he was nearly thirteen, my brother Jem got his arm badly broken at the elbow." },
+      { title: "Chapter 2", content: "Dill left us early in September, to return to Meridian." }
+    ]
+  },
+  {
+    title: "1984",
+    author: "George Orwell",
+    cover: "https://picsum.photos/100/150?random=3",
+    short: "A dystopian novel about surveillance and control.",
+    category: "General",
+    readOnly: true,
+    chapters: [
+      { title: "Part 1", content: "It was a bright cold day in April, and the clocks were striking thirteen." },
+      { title: "Part 2", content: "Winston Smith, his chin nuzzled into his breast..." }
+    ]
+  },
+  {
+    title: "Pride and Prejudice",
+    author: "Jane Austen",
+    cover: "https://picsum.photos/100/150?random=4",
+    short: "Love, class, and misunderstandings in Regency England.",
+    category: "General",
+    readOnly: true,
+    chapters: [
+      { title: "Chapter 1", content: "It is a truth universally acknowledged..." },
+      { title: "Chapter 2", content: "Mr. Bennet was among the earliest of those who waited on Mr. Bingley." }
+    ]
+  },
+  {
+    title: "The Little Prince",
+    author: "Antoine de Saint-Exupéry",
+    cover: "https://picsum.photos/100/150?random=5",
+    short: "A poetic tale about childhood, loss, and love.",
+    category: "General",
+    readOnly: true,
+    chapters: [
+      { title: "Chapter 1", content: "Once when I was six years old I saw a magnificent picture..." },
+      { title: "Chapter 2", content: "So I lived my life alone, without anyone that I could really talk to..." }
+    ]
+  },
+  {
+    title: "The Alchemist",
+    author: "Paulo Coelho",
+    cover: "https://picsum.photos/100/150?random=6",
+    short: "A shepherd’s journey to find his personal legend.",
+    category: "General",
+    readOnly: true,
+    chapters: [
+      { title: "Part 1", content: "The boy's name was Santiago." },
+      { title: "Part 2", content: "The secret of happiness is to see all the marvels of the world..." }
+    ]
+  },
+  {
+    title: "Life of Pi",
+    author: "Yann Martel",
+    cover: "https://picsum.photos/100/150?random=7",
+    short: "A boy survives at sea with a Bengal tiger.",
+    category: "General",
+    readOnly: true,
+    chapters: [
+      { title: "Author’s Note", content: "This book was born as I was hungry." },
+      { title: "Part One", content: "My suffering left me sad and gloomy." }
+    ]
+  },
+  {
+    title: "The Book Thief",
+    author: "Markus Zusak",
+    cover: "https://picsum.photos/100/150?random=8",
+    short: "A young girl steals books in Nazi Germany.",
+    category: "General",
+    readOnly: true,
+    chapters: [
+      { title: "Prologue", content: "First the colors. Then the humans." },
+      { title: "Part One", content: "Arrival on Himmel Street." }
+    ]
+  },
+  {
+    title: "The Hobbit",
+    author: "J.R.R. Tolkien",
+    cover: "https://picsum.photos/100/150?random=9",
+    short: "Bilbo Baggins goes on an unexpected journey.",
+    category: "General",
+    readOnly: true,
+    chapters: [
+      { title: "An Unexpected Party", content: "In a hole in the ground there lived a hobbit." },
+      { title: "Roast Mutton", content: "Up jumped Bilbo, and putting on his dressing gown..." }
+    ]
+  },
+  {
+    title: "The Catcher in the Rye",
+    author: "J.D. Salinger",
+    cover: "https://picsum.photos/100/150?random=10",
+    short: "Holden Caulfield wanders New York City.",
+    category: "General",
+    readOnly: true,
+    chapters: [
+      { title: "Chapter 1", content: "If you really want to hear about it..." },
+      { title: "Chapter 2", content: "They kicked me out." }
+    ]
+  },
+
+  // -------- ACCOUNTING (10) --------
+  {
+    title: "Intro to Taxation",
+    author: "Prof. Santos",
+    cover: "https://picsum.photos/100/150?random=21",
+    short: "Basics of tax law and computations.",
+    category: "Accounting",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Tax basics..." },
+      { title: "Ch2", content: "Rates..." }
+    ]
+  },
+  {
+    title: "Fundamentals of Accounting",
+    author: "Miller",
+    cover: "https://picsum.photos/100/150?random=111",
+    short: "Introduction to accounting concepts and principles.",
+    category: "Accounting",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "What is accounting?" },
+      { title: "Ch2", content: "The accounting cycle..." }
+    ]
+  },
+  {
+    title: "Financial Accounting 1",
+    author: "Smith",
+    cover: "https://picsum.photos/100/150?random=112",
+    short: "Recording and summarizing financial transactions.",
+    category: "Accounting",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Debits and credits..." },
+      { title: "Ch2", content: "Journal entries and ledgers..." }
+    ]
+  },
+  {
+    title: "Financial Accounting 2",
+    author: "Brown",
+    cover: "https://picsum.photos/100/150?random=113",
+    short: "Intermediate topics in financial accounting.",
+    category: "Accounting",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Adjusting entries..." },
+      { title: "Ch2", content: "Partnership accounting..." }
+    ]
+  },
+  {
+    title: "Cost Accounting",
+    author: "Lopez",
+    cover: "https://picsum.photos/100/150?random=114",
+    short: "Cost concepts for manufacturing and services.",
+    category: "Accounting",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Cost classification..." },
+      { title: "Ch2", content: "Job order costing..." }
+    ]
+  },
+  {
+    title: "Management Accounting",
+    author: "Garcia",
+    cover: "https://picsum.photos/100/150?random=115",
+    short: "Using accounting information for decisions.",
+    category: "Accounting",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Budgeting overview..." },
+      { title: "Ch2", content: "Cost-volume-profit analysis..." }
+    ]
+  },
+  {
+    title: "Auditing Principles",
+    author: "Reyes",
+    cover: "https://picsum.photos/100/150?random=116",
+    short: "Basic auditing theory and practice.",
+    category: "Accounting",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Nature and purpose of audit..." },
+      { title: "Ch2", content: "Audit evidence..." }
+    ]
+  },
+  {
+    title: "Accounting for Nonprofits",
+    author: "Santos",
+    cover: "https://picsum.photos/100/150?random=117",
+    short: "Unique aspects of nonprofit accounting.",
+    category: "Accounting",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Fund accounting basics..." },
+      { title: "Ch2", content: "Reporting requirements..." }
+    ]
+  },
+  {
+    title: "Government Accounting",
+    author: "Cruz",
+    cover: "https://picsum.photos/100/150?random=118",
+    short: "Public-sector reporting and budgeting.",
+    category: "Accounting",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Government financial structure..." },
+      { title: "Ch2", content: "Appropriations and allotments..." }
+    ]
+  },
+  {
+    title: "Advanced Taxation",
+    author: "Dela Rosa",
+    cover: "https://picsum.photos/100/150?random=119",
+    short: "Advanced income, VAT, and business taxes.",
+    category: "Accounting",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Corporate income tax..." },
+      { title: "Ch2", content: "Cross-border taxation basics..." }
+    ]
+  },
+
+  // -------- SCIENCE (10) --------
+  {
+    title: "General Biology 1",
+    author: "Campbell",
+    cover: "https://picsum.photos/100/150?random=121",
+    short: "Cell structure, genetics, and evolution.",
+    category: "Science",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "The science of life..." },
+      { title: "Ch2", content: "Cells and organelles..." }
+    ]
+  },
+  {
+    title: "General Biology 2",
+    author: "Martinez",
+    cover: "https://picsum.photos/100/150?random=122",
+    short: "Plants, animals, and ecosystems.",
+    category: "Science",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Plant structure..." },
+      { title: "Ch2", content: "Animal diversity..." }
+    ]
+  },
+  {
+    title: "General Chemistry 1",
+    author: "Chang",
+    cover: "https://picsum.photos/100/150?random=123",
+    short: "Matter, atoms, and chemical bonding.",
+    category: "Science",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Introduction to chemistry..." },
+      { title: "Ch2", content: "Atomic structure..." }
+    ]
+  },
+  {
+    title: "General Chemistry 2",
+    author: "Brown",
+    cover: "https://picsum.photos/100/150?random=124",
+    short: "Thermodynamics, kinetics, and equilibria.",
+    category: "Science",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Chemical equilibrium..." },
+      { title: "Ch2", content: "Acids and bases..." }
+    ]
+  },
+  {
+    title: "Physics for Beginners",
+    author: "Halliday",
+    cover: "https://picsum.photos/100/150?random=125",
+    short: "Motion, forces, and energy.",
+    category: "Science",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Kinematics..." },
+      { title: "Ch2", content: "Newton's laws..." }
+    ]
+  },
+  {
+    title: "Earth Science",
+    author: "Johnson",
+    cover: "https://picsum.photos/100/150?random=126",
+    short: "Earth systems, rocks, and weather.",
+    category: "Science",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Layers of the Earth..." },
+      { title: "Ch2", content: "Rocks and minerals..." }
+    ]
+  },
+  {
+    title: "Environmental Science",
+    author: "Garcia",
+    cover: "https://picsum.photos/100/150?random=127",
+    short: "Human impact on the environment.",
+    category: "Science",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Ecosystems and biodiversity..." },
+      { title: "Ch2", content: "Pollution and climate change..." }
+    ]
+  },
+  {
+    title: "Introduction to Microbiology",
+    author: "Torres",
+    cover: "https://picsum.photos/100/150?random=128",
+    short: "Bacteria, viruses, and immune responses.",
+    category: "Science",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Microbes and microscopes..." },
+      { title: "Ch2", content: "Bacterial growth..." }
+    ]
+  },
+  {
+    title: "Anatomy and Physiology",
+    author: "Santos",
+    cover: "https://picsum.photos/100/150?random=129",
+    short: "Human body structure and function.",
+    category: "Science",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Body organization..." },
+      { title: "Ch2", content: "Skeletal and muscular systems..." }
+    ]
+  },
+  {
+    title: "Basic Genetics",
+    author: "Reyes",
+    cover: "https://picsum.photos/100/150?random=130",
+    short: "Genes, inheritance, and DNA.",
+    category: "Science",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Mendelian genetics..." },
+      { title: "Ch2", content: "DNA structure..." }
+    ]
+  },
+
+  // -------- LAW (10) --------
+  {
+    title: "Introduction to Business Law",
+    author: "Mallari",
+    cover: "https://picsum.photos/100/150?random=141",
+    short: "Legal environment of business.",
+    category: "Law",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Sources of law..." },
+      { title: "Ch2", content: "Courts and procedures..." }
+    ]
+  },
+  {
+    title: "Obligations and Contracts",
+    author: "Santos",
+    cover: "https://picsum.photos/100/150?random=142",
+    short: "Essential concepts in civil law.",
+    category: "Law",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Nature of obligations..." },
+      { title: "Ch2", content: "Sources of obligations..." }
+    ]
+  },
+  {
+    title: "Basic Criminal Law",
+    author: "Cruz",
+    cover: "https://picsum.photos/100/150?random=143",
+    short: "General principles of criminal liability.",
+    category: "Law",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Elements of a crime..." },
+      { title: "Ch2", content: "Stages of execution..." }
+    ]
+  },
+  {
+    title: "Labor Law Primer",
+    author: "Reyes",
+    cover: "https://picsum.photos/100/150?random=144",
+    short: "Employer–employee relations and rights.",
+    category: "Law",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Employment relationship..." },
+      { title: "Ch2", content: "Security of tenure..." }
+    ]
+  },
+  {
+    title: "Corporation Law Basics",
+    author: "Dimayuga",
+    cover: "https://picsum.photos/100/150?random=145",
+    short: "Formation and management of corporations.",
+    category: "Law",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Corporate personality..." },
+      { title: "Ch2", content: "Stockholders' rights..." }
+    ]
+  },
+  {
+    title: "Law on Negotiable Instruments",
+    author: "Tan",
+    cover: "https://picsum.photos/100/150?random=146",
+    short: "Checks, notes, and negotiable instruments.",
+    category: "Law",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "What is a negotiable instrument?" },
+      { title: "Ch2", content: "Indorsements and transfers..." }
+    ]
+  },
+  {
+    title: "Property Law",
+    author: "Navarro",
+    cover: "https://picsum.photos/100/150?random=147",
+    short: "Ownership, possession, and real rights.",
+    category: "Law",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Classification of property..." },
+      { title: "Ch2", content: "Modes of acquiring ownership..." }
+    ]
+  },
+  {
+    title: "Legal Ethics",
+    author: "Lim",
+    cover: "https://picsum.photos/100/150?random=148",
+    short: "Professional responsibility for lawyers.",
+    category: "Law",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Duties of a lawyer..." },
+      { title: "Ch2", content: "Conflict of interest..." }
+    ]
+  },
+  {
+    title: "Intro to Constitutional Law",
+    author: "Ortega",
+    cover: "https://picsum.photos/100/150?random=149",
+    short: "Basic principles of constitutional government.",
+    category: "Law",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Constitution and its parts..." },
+      { title: "Ch2", content: "Bill of Rights overview..." }
+    ]
+  },
+  {
+    title: "Taxation Law Reviewer",
+    author: "Santos",
+    cover: "https://picsum.photos/100/150?random=150",
+    short: "A quick review of basic tax principles.",
+    category: "Law",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Fundamental principles of taxation..." },
+      { title: "Ch2", content: "Taxpayer rights and remedies..." }
+    ]
+  },
+
+  // -------- GE (10) --------
+  {
+    title: "Ethics in Practice",
+    author: "Prof. Cruz",
+    cover: "https://picsum.photos/100/150?random=23",
+    short: "Applied ethics for professionals.",
+    category: "GE",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Moral frameworks..." },
+      { title: "Ch2", content: "Case studies..." }
+    ]
+  },
+  {
+    title: "Purposive Communication",
+    author: "Reyes",
+    cover: "https://picsum.photos/100/150?random=161",
+    short: "Academic and professional communication skills.",
+    category: "GE",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Communicating across cultures..." },
+      { title: "Ch2", content: "Oral presentations..." }
+    ]
+  },
+  {
+    title: "Readings in Philippine History",
+    author: "Garcia",
+    cover: "https://picsum.photos/100/150?random=162",
+    short: "Primary sources on Philippine nationhood.",
+    category: "GE",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Pre-colonial Philippines..." },
+      { title: "Ch2", content: "Spanish colonization..." }
+    ]
+  },
+  {
+    title: "Understanding the Self",
+    author: "Navarro",
+    cover: "https://picsum.photos/100/150?random=163",
+    short: "A multidisciplinary look at the self.",
+    category: "GE",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Physical and sexual self..." },
+      { title: "Ch2", content: "Social and digital self..." }
+    ]
+  },
+  {
+    title: "The Contemporary World",
+    author: "Lim",
+    cover: "https://picsum.photos/100/150?random=164",
+    short: "Globalization and current world issues.",
+    category: "GE",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Perspectives on globalization..." },
+      { title: "Ch2", content: "Global governance..." }
+    ]
+  },
+  {
+    title: "Art Appreciation",
+    author: "Lopez",
+    cover: "https://picsum.photos/100/150?random=165",
+    short: "Enjoying and critiquing visual arts.",
+    category: "GE",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Elements of art..." },
+      { title: "Ch2", content: "Principles of design..." }
+    ]
+  },
+  {
+    title: "Science, Technology, and Society",
+    author: "Santos",
+    cover: "https://picsum.photos/100/150?random=166",
+    short: "Interplay between science, tech, and society.",
+    category: "GE",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Historical perspectives of science..." },
+      { title: "Ch2", content: "Ethical issues in technology..." }
+    ]
+  },
+  {
+    title: "Mathematics in the Modern World",
+    author: "Dela Cruz",
+    cover: "https://picsum.photos/100/150?random=167",
+    short: "How mathematics appears in daily life.",
+    category: "GE",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Patterns and sequences..." },
+      { title: "Ch2", content: "Graphs and data..." }
+    ]
+  },
+  {
+    title: "Philippine Popular Culture",
+    author: "Torres",
+    cover: "https://picsum.photos/100/150?random=168",
+    short: "A look at pop culture in the Philippines.",
+    category: "GE",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Television and film..." },
+      { title: "Ch2", content: "Music, memes, and fandoms..." }
+    ]
+  },
+  {
+    title: "Ethics and Good Life",
+    author: "Martinez",
+    cover: "https://picsum.photos/100/150?random=169",
+    short: "Exploring what it means to live well.",
+    category: "GE",
+    readOnly: true,
+    chapters: [
+      { title: "Ch1", content: "Virtue ethics overview..." },
+      { title: "Ch2", content: "Happiness and meaning..." }
+    ]
+  }
+];
+
+    // NEW: smarter init so it actually uses all default books
+    let storedBooks = JSON.parse(localStorage.getItem("books"));
+    let books;
+
+    if (storedBooks && Array.isArray(storedBooks) && storedBooks.length >= defaultBooks.length) {
+      books = storedBooks;
+    } else {
+      books = defaultBooks.slice();
+      localStorage.setItem("books", JSON.stringify(books));
+    }
+
+    let myLibrary = JSON.parse(localStorage.getItem("myLibrary")) || [];
+
+    let instructors = JSON.parse(localStorage.getItem("instructors")) || [
+      {
+        name:"Atty. Maria Santos",
+        title:"Taxation Professor",
+        email:"msantos@school.edu",
+        bio:"Specializes in tax law and local taxation rules.",
+        subjects:{
+          "Taxation":[
+            {title:"Intermediate Taxation",author:"Garcia",cover:"https://picsum.photos/100/150?random=31"},
+            {title:"Tax Code Essentials",author:"Lopez",cover:"https://picsum.photos/100/150?random=32"}
+          ]
+        }
+      },
+      {
+        name:"Dr. Juan Reyes",
+        title:"Business Management",
+        email:"jreyes@school.edu",
+        bio:"Focus on strategy, operations and entrepreneurship.",
+        subjects:{
+          "Business Management":[
+            {title:"Principles of Management",author:"Robbins",cover:"https://picsum.photos/100/150?random=33"},
+            {title:"Operations Strategy",author:"Heizer",cover:"https://picsum.photos/100/150?random=34"}
+          ],
+          "Entrepreneurship":[
+            {title:"Startup Basics",author:"Lo",cover:"https://picsum.photos/100/150?random=35"},
+            {title:"Lean Startup",author:"Ries",cover:"https://picsum.photos/100/150?random=36"}
+          ]
+      }},
+      {
+        name:"Prof. Liza Cruz",
+        title:"Ethics & Philosophy",
+        email:"lcruz@school.edu",
+        bio:"Teaches professional ethics and applied morality.",
+        subjects:{
+          "Ethics":[
+            {title:"Ethics in Practice",author:"Cruz",cover:"https://picsum.photos/100/150?random=37"},
+            {title:"Moral Philosophy",author:"Kant",cover:"https://picsum.photos/100/150?random=38"}
+          ],
+          "Professional Responsibility":[
+            {title:"Professional Ethics Handbook",author:"Mendoza",cover:"https://picsum.photos/100/150?random=39"},
+            {title:"Code of Conduct",author:"Garcia",cover:"https://picsum.photos/100/150?random=40"}
+          ]
+      }},
+      {
+        name:"Mr. Carlo Dela Rosa",
+        title:"Accounting Lecturer",
+        email:"cdelarosa@school.edu",
+        bio:"Financial accounting and reporting specialist.",
+        subjects:{
+          "Accounting":[
+            {title:"Financial Accounting",author:"Kimmel",cover:"https://picsum.photos/100/150?random=41"},
+            {title:"Accounting Theory",author:"Scott",cover:"https://picsum.photos/100/150?random=42"}
+          ]
+        }
+      },
+      {
+        name:"Ms. Anna Lim",
+        title:"Marketing Instructor",
+        email:"alim@school.edu",
+        bio:"Branding and consumer behaviour.",
+        subjects:{
+          "Marketing":[
+            {title:"Principles of Marketing",author:"Kotler",cover:"https://picsum.photos/100/150?random=43"},
+            {title:"Consumer Behavior",author:"Solomon",cover:"https://picsum.photos/100/150?random=44"}
+          ]
+        }
+      },
+      {
+        name:"Dr. Miguel Ortega",
+        title:"Operations & Logistics",
+        email:"mortega@school.edu",
+        bio:"Supply chain and logistics expert.",
+        subjects:{
+          "Operations":[
+            {title:"Supply Chain Management",author:"Chopra",cover:"https://picsum.photos/100/150?random=45"},
+            {title:"Logistics Essentials",author:"Christopher",cover:"https://picsum.photos/100/150?random=46"}
+          ]
+        }
+      },
+      {
+        name:"Prof. Grace Navarro",
+        title:"Human Resources",
+        email:"gnavarro@school.edu",
+        bio:"HRM, training and development specialist.",
+        subjects:{
+          "HRM":[
+            {title:"Human Resource Management",author:"Dessler",cover:"https://picsum.photos/100/150?random=47"},
+            {title:"Training & Development",author:"Noe",cover:"https://picsum.photos/100/150?random=48"}
+          ]
+        }
+      },
+      {
+        name:"Atty. Roberto Dimayuga",
+        title:"Business Law",
+        email:"rdimayuga@school.edu",
+        bio:"Corporate and commercial law practitioner-educator.",
+        subjects:{
+          "Business Law":[
+            {title:"Business Law",author:"Mallari",cover:"https://picsum.photos/100/150?random=49"},
+            {title:"Corporate Law Essentials",author:"Santos",cover:"https://picsum.photos/100/150?random=50"}
+          ]
+        }
+      },
+      {
+        name:"Ms. Karen Uy",
+        title:"Information Systems",
+        email:"kuy@school.edu",
+        bio:"Information systems and databases.",
+        subjects:{
+          "IT":[
+            {title:"Management Information Systems",author:"Laudon",cover:"https://picsum.photos/100/150?random=51"},
+            {title:"Database Systems",author:"Elmasri",cover:"https://picsum.photos/100/150?random=52"}
+          ]
+        }
+      },
+      {
+        name:"Dr. Peter Lim",
+        title:"Research Methods",
+        email:"plim@school.edu",
+        bio:"Quantitative and qualitative research methodologies.",
+        subjects:{
+          "Research":[
+            {title:"Research Methods",author:"Creswell",cover:"https://picsum.photos/100/150?random=53"},
+            {title:"Statistics for Research",author:"Field",cover:"https://picsum.photos/100/150?random=54"}
+          ]
+        }
+      }
+    ];
+
+    if(!localStorage.getItem("instructors")) {
+      localStorage.setItem("instructors", JSON.stringify(instructors));
+    }
+
+    // ========== DOM refs ==========
+    const bookListEl = document.getElementById("bookList");
+    const myLibraryEl = document.getElementById("myLibraryContainer");
+    const announcementListEl = document.getElementById("announcementList");
+    const instructorGrid = document.getElementById("instructorGrid");
+    const instructorQuick = document.getElementById("instructorQuick");
+
+    function saveAll(){
+      localStorage.setItem("books", JSON.stringify(books));
+      localStorage.setItem("myLibrary", JSON.stringify(myLibrary));
+      localStorage.setItem("instructors", JSON.stringify(instructors));
+    }
+
+    // NEW: Reset to default books
+    function resetLibrary(){
+      if(!confirm("Reset to default books? This will remove your added books in this browser.")) return;
+      books = defaultBooks.slice();
+      localStorage.setItem("books", JSON.stringify(books));
+      displayBooks();
+      alert("Library reset to default books.");
+    }
+
+    // ========== Rendering ==========
+    function displayBooks(list = books){
+      bookListEl.innerHTML = "";
+      list.forEach((book, idx) => {
+        const card = document.createElement("div");
+        card.className = "book-card";
+
+        const offlineKey = "offline_" + (book.title || "Untitled") + "__" + (book.author || "Unknown");
+        const offlineSaved = localStorage.getItem(offlineKey);
+
+        card.innerHTML = `
+          <div style="position:relative;">
+            ${offlineSaved ? `<div class="offline-badge">Saved Offline</div>` : ""}
+            <img src="${book.cover || 'https://picsum.photos/100/150?random=99'}" alt="cover">
+          </div>
+          <h3>${book.title}</h3>
+          <p class="meta">Author: ${book.author}</p>
+          <p class="short">${book.short || ''}</p>
+          ${book.attachmentName ? `<p class="meta">📎 Attached: ${
+            book.attachmentUrl ? `<a href="${book.attachmentUrl}" target="_blank">${book.attachmentName}</a>` : book.attachmentName
+          }</p>` : ""}
+          <div class="btns">
+            <button class="btn small" onclick="openReadPage('books', ${idx})">Read</button>
+            <button class="btn alt small" onclick="addToLibrary(${idx})">Add to Library</button>
+          </div>
+        `;
+        bookListEl.appendChild(card);
+      });
+      populateInstructorQuick();
+    }
+
+    function displayMyLibrary(){
+      myLibraryEl.innerHTML = "";
+      myLibrary.forEach((book, idx) => {
+        const card = document.createElement("div");
+        card.className = "book-card";
+
+        const offlineKey = "offline_" + (book.title || "Untitled") + "__" + (book.author || "Unknown");
+        const offlineSaved = localStorage.getItem(offlineKey);
+
+        card.innerHTML = `
+          <div style="position:relative;">
+            ${offlineSaved ? `<div class="offline-badge">Saved Offline</div>` : ""}
+            <img src="${book.cover || 'https://picsum.photos/100/150?random=99'}" alt="cover">
+          </div>
+          <h3>${book.title}</h3>
+          <p class="meta">Author: ${book.author}</p>
+          ${book.attachmentName ? `<p class="meta">📎 Attached: ${
+            book.attachmentUrl ? `<a href="${book.attachmentUrl}" target="_blank">${book.attachmentName}</a>` : book.attachmentName
+          }</p>` : ""}
+          <div class="btns">
+            <button class="btn small" onclick="openReadPage('library', ${idx})">Read</button>
+            <button class="btn alt small" onclick="removeFromLibrary(${idx})">Remove</button>
+          </div>
+        `;
+        myLibraryEl.appendChild(card);
+      });
+    }
+
+    // Announcements from instructors only (read-only)
+    function displayAnnouncementsFromInstructors(){
+      announcementListEl.innerHTML = "";
+      instructors.forEach(inst=>{
+        for(const subject in inst.subjects){
+          inst.subjects[subject].forEach(rec=>{
+            const div = document.createElement("div");
+            div.className = "announcement-card";
+            div.innerHTML = `
+              <div class="announcement-title">${inst.name} recommends <em>${rec.title}</em></div>
+              <div class="meta">Subject: ${subject} • Author: ${rec.author}</div>
+              <div style="margin-top:6px">
+                This book is recommended for students taking <strong>${subject}</strong> with ${inst.name}.
+              </div>
+            `;
+            announcementListEl.appendChild(div);
+          });
+        }
+      });
+    }
+
+    // Instructors
+    const instructorPhotos = [
+      "images/instructor1.jpg",
+      "images/instructor2.jpg",
+      "images/instructor3.jpg",
+      "images/instructor4.jpg",
+      "images/instructor5.jpg",
+      "images/instructor6.jpg",
+      "images/instructor7.jpg",
+      "images/instructor8.jpg",
+      "images/instructor9.jpg",
+      "images/instructor10.jpg"
+    ];
+
+    function renderInstructors(){
+      instructorGrid.innerHTML = "";
+      instructors.forEach((inst, idx) => {
+        const card = document.createElement("div");
+        card.className = "instructor-card";
+        card.innerHTML = `
+          <div class="top">
+           <img src="${instructorPhotos[idx] || 'https://picsum.photos/seed/inst' + idx + '/120/120'}" alt="photo">
+            <div style="flex:1">
+              <h4>${inst.name}</h4>
+              <div class="meta">${inst.title} • ${inst.email}</div>
+            </div>
+            <div>
+              <button class="btn small" onclick="toggleInstructor(${idx})">View</button>
+            </div>
+          </div>
+          <div id="instDetails-${idx}" class="instructor-details">
+            <p style="margin-top:6px">${inst.bio}</p>
+            <div id="subjects-${idx}"></div>
+          </div>
+        `;
+        instructorGrid.appendChild(card);
+
+        const subjectsDiv = card.querySelector(`#subjects-${idx}`);
+        for(const subject in inst.subjects){
+          const subTitle = document.createElement("div");
+          subTitle.className = "subject";
+          subTitle.textContent = subject;
+          subjectsDiv.appendChild(subTitle);
+
+          const recList = document.createElement("div");
+          recList.className = "rec-list";
+          inst.subjects[subject].forEach(rec=>{
+            const item = document.createElement("div");
+            item.className = "rec-item";
+            item.innerHTML = `
+              <img src="${rec.cover}" alt="rec">
+              <div>
+                <div style="font-weight:700">${rec.title}</div>
+                <div class="meta">${rec.author}</div>
+                <div style="margin-top:6px"><button class="btn small" onclick='addInstructorRecToLibrary(${idx},"${subject.replace(/'/g,"\\'")}","${rec.title.replace(/'/g,"\\'")}")'>Add to Library</button></div>
+              </div>
+            `;
+            recList.appendChild(item);
+          });
+          subjectsDiv.appendChild(recList);
+        }
+      });
+
+      populateInstructorQuick();
+    }
+
+    function populateInstructorQuick(){
+      instructorQuick.innerHTML = "";
+      instructors.forEach((inst, i)=>{
+        const firstSubject = Object.keys(inst.subjects)[0];
+        if(!firstSubject) return;
+        const chip = document.createElement("button");
+        chip.className = "chip";
+        chip.textContent = `${inst.name} — ${firstSubject}`;
+        chip.onclick = ()=> {
+          showSection('instructors');
+          toggleInstructor(i);
+          window.scrollTo({top:document.getElementById('instructorsSection').offsetTop-80, behavior:'smooth'});
+        };
+        instructorQuick.appendChild(chip);
+      });
+    }
+
+    // ========== Actions ==========
+
+    // go to dedicated reader page
+    function openReadPage(source, idx){
+      localStorage.setItem("currentBookSource", source);
+      localStorage.setItem("currentBookIndex", idx);
+      // remember which section to show when coming back from read.html
+      const section = source === 'library' ? 'myLibrary' : 'books';
+      localStorage.setItem("returnSection", section);
+      window.location.href = "read.html";
+    }
+
+    function showSection(key){
+      const mapping = {
+        home: "homeSection",
+        books: "booksSection",
+        announcements: "announcementsSection",
+        myLibrary: "myLibrarySection",
+        instructors: "instructorsSection"
+      };
+      Object.values(mapping).forEach(id=>document.getElementById(id).style.display = "none");
+      const idToShow = mapping[key];
+      if(idToShow) document.getElementById(idToShow).style.display = "block";
+      if(key === "announcements") displayAnnouncementsFromInstructors();
+    }
+
+    function addCustomBook(){
+      const title = document.getElementById("customTitle").value.trim();
+      const author = document.getElementById("customAuthor").value.trim();
+      const cover = document.getElementById("customCover").value.trim() || `https://picsum.photos/100/150?random=${Math.floor(Math.random()*200)}`;
+      const short = document.getElementById("customShort").value.trim();
+      const content = document.getElementById("customContent").value.trim();
+      const category = document.getElementById("customCategory").value;
+      const fileInput = document.getElementById("customFile");
+
+      if(!title || !author || !content) return alert("Please complete title, author and content.");
+
+      let attachmentName = null;
+      let attachmentUrl = null;
+      let attachmentType = null;
+
+      if(fileInput && fileInput.files && fileInput.files[0]){
+        const f = fileInput.files[0];
+        attachmentName = f.name;
+        attachmentType = f.type;
+        // session-only URL (works while tab is open)
+        attachmentUrl = URL.createObjectURL(f);
+      }
+
+      const newBook = {
+        title,
+        author,
+        cover,
+        short,
+        category,
+        chapters:[{title:"Intro",content}],
+        attachmentName,
+        attachmentUrl,
+        attachmentType
+      };
+
+      books.push(newBook);
+      saveAll();
+      displayBooks();
+
+      document.getElementById("customTitle").value="";
+      document.getElementById("customAuthor").value="";
+      document.getElementById("customCover").value="";
+      document.getElementById("customShort").value="";
+      document.getElementById("customContent").value="";
+      if(fileInput) fileInput.value = "";
+
+      alert(`"${newBook.title}" added.`);
+    }
+
+    function addToLibrary(idx){
+      const b = books[idx];
+      if(myLibrary.some(x=>x.title===b.title && x.author===b.author)) {
+        alert("Book already in your library.");
+        return;
+      }
+      myLibrary.push(b);
+      saveAll(); displayMyLibrary();
+      alert(`Added "${b.title}" to your library.`);
+    }
+
+    function removeFromLibrary(idx){
+      if(!confirm("Remove this book from your library?")) return;
+      myLibrary.splice(idx,1);
+      saveAll(); displayMyLibrary();
+    }
+
+    // Read modal handling (legacy)
+    let activeBookIndex = null;
+    let activeLibraryIndex = null;
+    const readModal = document.getElementById("readModal");
+
+    function openReadModal(idx){ /* kept only for legacy, not used */ }
+    function openReadModalByLibrary(idx){ /* kept only for legacy, not used */ }
+
+    function closeRead(){
+      readModal.classList.add("hidden");
+      document.getElementById("newChapterTitle").value="";
+      document.getElementById("newChapterContent").value="";
+    }
+
+    function renderChapterButtons(bookObj){
+      const body = document.getElementById("readBody");
+      body.innerHTML = "";
+      const chapters = bookObj.chapters || [];
+      if(chapters.length===0){
+        body.innerHTML = "<p class='meta'>No chapters yet. You can add one below.</p>";
+      } else {
+        const wrap = document.createElement("div");
+        chapters.forEach((ch, i) => {
+          const btn = document.createElement("button");
+          btn.className = "chip";
+          btn.textContent = ch.title;
+          btn.onclick = ()=> showChapterContent(ch.title, ch.content);
+          wrap.appendChild(btn);
+        });
+        body.appendChild(wrap);
+      }
+      const reader = document.createElement("div");
+      reader.id = "chapterViewer";
+      reader.style.marginTop = "12px";
+      reader.style.padding = "12px";
+      reader.style.border = "1px solid #eee";
+      reader.style.borderRadius = "8px";
+      reader.style.background = "#fff";
+      reader.innerHTML = "<em>Select a chapter to read (or add a new chapter below).</em>";
+      body.appendChild(reader);
+
+      if(chapters.length > 0){
+        showChapterContent(chapters[0].title, chapters[0].content);
+      }
+    }
+
+    function showChapterContent(title, content){
+      const v = document.getElementById("chapterViewer");
+      v.innerHTML = `<h4 style="margin:0 0 8px">${title}</h4><div style="white-space:pre-wrap;line-height:1.6">${content}</div>`;
+    }
+
+    function addChapter(){
+      const title = document.getElementById("newChapterTitle").value.trim() || `Chapter ${Math.floor(Math.random()*100)}`;
+      const content = document.getElementById("newChapterContent").value.trim();
+      if(!content) return alert("Please add chapter content.");
+      const chapter = {title,content};
+      if(activeBookIndex !== null){
+        books[activeBookIndex].chapters = books[activeBookIndex].chapters || [];
+        books[activeBookIndex].chapters.push(chapter);
+        saveAll();
+        renderChapterButtons(books[activeBookIndex]);
+        alert("Chapter added to book.");
+      } else if(activeLibraryIndex !== null){
+        myLibrary[activeLibraryIndex].chapters = myLibrary[activeLibraryIndex].chapters || [];
+        myLibrary[activeLibraryIndex].chapters.push(chapter);
+        const sharedIndex = books.findIndex(b => b.title===myLibrary[activeLibraryIndex].title && b.author===myLibrary[activeLibraryIndex].author);
+        if(sharedIndex>=0){
+          books[sharedIndex].chapters = books[sharedIndex].chapters || [];
+          books[sharedIndex].chapters.push(chapter);
+        }
+        saveAll();
+        renderChapterButtons(myLibrary[activeLibraryIndex]);
+        alert("Chapter added to your library copy.");
+      } else {
+        alert("No active book selected.");
+      }
+      document.getElementById("newChapterTitle").value="";
+      document.getElementById("newChapterContent").value="";
+      displayBooks(); displayMyLibrary();
+    }
+
+    function toggleInstructor(idx){
+      const el = document.getElementById("instDetails-"+idx);
+      if(!el) return;
+      el.classList.toggle("open");
+      if(el.classList.contains("open")){
+        setTimeout(()=> el.scrollIntoView({behavior:"smooth", block:"center"}),200);
+      }
+    }
+
+    function addInstructorRecToLibrary(instIdx, subject, recTitle){
+      const inst = instructors[instIdx];
+      const arr = inst.subjects[subject] || [];
+      const rec = arr.find(r=>r.title===recTitle);
+      if(!rec) return alert("Could not find recommended book.");
+
+      const introText = `Instructor recommended content for ${subject}.`;
+
+      const bookObj = {
+        title: rec.title,
+        author: rec.author || inst.name,
+        cover: rec.cover,
+        short:`Recommended by ${inst.name} (${subject})`,
+        chapters: [{title:"Intro",content:introText}],
+        category:subject
+      };
+      if(myLibrary.some(b=>b.title===bookObj.title && b.author===bookObj.author)) {
+        alert("Already in library.");
+        return;
+      }
+      myLibrary.push(bookObj); saveAll(); displayMyLibrary();
+      alert(`Added recommended book "${bookObj.title}" to your library.`);
+    }
+
+    // Login (demo)
+    function doLogin(){
+      document.getElementById("loginModal").classList.add("hidden");
+      alert("Logged in (demo).");
+    }
+    function closeLogin(){ document.getElementById("loginModal").classList.add("hidden"); }
+
+    // ========== Init ==========
+    function init(){
+      const heroImgDiv = document.getElementById("heroImg");
+      heroImgDiv.style.backgroundImage = "url('images/Start (4).png')";
+
+      displayBooks();
+      displayMyLibrary();
+      renderInstructors();
+      displayAnnouncementsFromInstructors();
+
+      // NEW: when coming back from read.html, go back to last section instead of Home
+      const returnSection = localStorage.getItem("returnSection");
+      if (returnSection) {
+        showSection(returnSection);
+        localStorage.removeItem("returnSection");
+      } else {
+        showSection('home');
+      }
+    }
+
+    init();
+
+    // Search & filter
+    document.getElementById("searchInput").addEventListener("input", filterBooks);
+    document.getElementById("categoryFilter").addEventListener("change", filterBooks);
+
+    function filterBooks(){
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      const filtered = books.filter(b=>{
+        const matches = (b.title||'').toLowerCase().includes(q) || (b.author||'').toLowerCase().includes(q);
+        if(cat === "all") return matches;
+        return matches && (b.category === cat);
+      });
+      displayBooks(filtered);
+    }
+
+    // expose to window for inline onclick
+    window.showSection = showSection;
+    window.openReadModal = openReadModal;
+    window.openReadModalByLibrary = openReadModalByLibrary;
+    window.addToLibrary = addToLibrary;
+    window.removeFromLibrary = removeFromLibrary;
+    window.toggleInstructor = toggleInstructor;
+    window.addInstructorRecToLibrary = addInstructorRecToLibrary;
+    window.addCustomBook = addCustomBook;
+    window.addChapter = addChapter;
+    window.closeRead = closeRead;
+    window.doLogin = doLogin;
+    window.closeLogin = closeLogin;
+    window.openReadPage = openReadPage;
+    window.resetLibrary = resetLibrary;
+  </script>
+</body>
+</html>

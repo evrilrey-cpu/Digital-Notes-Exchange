@@ -1,0 +1,60 @@
+/* === Login Modal === */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.modal-content input {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.hidden {
+  display: none;
+}
+
+/* === Floating Navbar === */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #ff7e5f;
+  display: flex;
+  justify-content: center;
+  padding: 10px 0;
+  gap: 15px;
+  z-index: 500;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+nav button {
+  background: #fff;
+  color: #ff7e5f;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+nav button:hover {
+  background: #ffe0d1;
+}

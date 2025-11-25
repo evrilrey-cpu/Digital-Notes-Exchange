@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Reader · Digital Notes Exchange</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background:#f5eee6;
+      color:#2b1b12;
+    }
+    a{text-decoration:none;color:inherit}
+    button{cursor:pointer}
+
+    /* Top bar */
+    .topbar{
+      background:#4a2b19;
+      color:#fdf7ef;
+      padding:10px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:0 4px 10px rgba(0,0,0,0.3);
+    }
+    .top-left{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .back-btn{
+      border:1px solid #fdf7ef;
+      background:transparent;
+      color:#fdf7ef;
+      border-radius:999px;
+      padding:6px 12px;
+      font-size:.9rem;
+    }
+    .back-btn:hover{
+      background:#fdf7ef;
+      color:#4a2b19;
+    }
+    .book-title{
+      font-size:1.1rem;
+      font-weight:600;
+    }
+    .book-author{
+      font-size:.85rem;
+      opacity:.85;
+      margin-top:2px;
+    }
+
+    /* Layout */
+    .layout{
+      display:flex;
+      height:calc(100vh - 52px);
+    }
+
+    /* Sidebar for chapters */
+    .sidebar{
+      width:260px;
+      max-width:70%;
+      background:#fdf7ef;
+      border-right:1px solid #dec7aa;
+      overflow-y:auto;
+      padding:12px 10px;
+    }
+    .sidebar-title{
+      font-size:.9rem;
+      font-weight:700;
+      margin-bottom:8px;
+      color:#4a2b19;
+    }
+    .chapter-item{
+      width:100%;
+      text-align:left;
+      padding:8px 10px;
+      border:none;
+      background:transparent;
+      border-radius:6px;
+      font-size:.9rem;
+      margin-bottom:4px;
+      color:#4a2b19;
+    }
+    .chapter-item:hover{
+      background:#f0e1cc;
+    }
+    .chapter-item.active{
+      background:#c08a3e;
+      color:#fff;
+    }
+    .chapter-item.bookmarked{
+      border-left:3px solid #c08a3e;
+    }
+
+    /* Reader area */
+    .reader{
+      flex:1;
+      padding:20px 26px;
+      overflow-y:auto;
+    }
+
+    .toolbar{
+      max-width:720px;
+      margin:0 auto 8px;
+      display:flex;
+      gap:8px;
+      justify-content:flex-end;
+      flex-wrap:wrap;
+    }
+    .toolbar-btn,
+    .bookmark-btn{
+      padding:6px 12px;
+      border-radius:999px;
+      border:1px solid #c08a3e;
+      background:#fdf7ef;
+      color:#4a2b19;
+      font-size:.85rem;
+    }
+    .toolbar-btn:hover,
+    .bookmark-btn:hover{
+      background:#c08a3e;
+      color:#fff;
+    }
+    .toolbar-btn.alt{
+      border-color:#d0b89c;
+      background:#f8efe3;
+    }
+    /* saved offline look */
+    .toolbar-btn.offline-saved{
+      background:#9b7a4e;
+      color:#fff;
+    }
+
+    /* Bookmarked chapters strip */
+    .bookmark-strip{
+      max-width:720px;
+      margin:0 auto 14px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      align-items:center;
+      font-size:.8rem;
+    }
+    .bookmark-strip-label{
+      font-weight:600;
+      color:#7b5a3f;
+      margin-right:4px;
+    }
+    .bookmark-chip{
+      padding:4px 10px;
+      border-radius:999px;
+      border:1px solid #d0b89c;
+      background:#f8efe3;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .bookmark-chip:hover{
+      background:#c08a3e;
+      color:#fff;
+    }
+
+    .chapter-heading{
+      text-align:center;
+      margin-bottom:18px;
+    }
+    .chapter-heading h1{
+      font-size:1.5rem;
+      letter-spacing:.03em;
+      margin-bottom:6px;
+    }
+    .chapter-meta{
+      font-size:.8rem;
+      color:#7b5a3f;
+    }
+    .bookmark-btn{
+      margin-top:8px;
+    }
+
+    .chapter-content{
+      max-width:720px;
+      margin:0 auto;
+      line-height:1.7;
+      white-space:pre-wrap;
+      font-size:.95rem;
+    }
+
+    mark{
+      background:#ffe08a;
+      padding:0 1px;
+    }
+
+    @media(max-width:720px){
+      .layout{flex-direction:column}
+      .sidebar{
+        width:100%;
+        height:160px;
+        border-right:none;
+        border-bottom:1px solid #dec7aa;
+      }
+      .reader{
+        height:calc(100vh - 52px - 160px);
+        padding:16px;
+      }
+      .toolbar{
+        justify-content:center;
+      }
+      .bookmark-strip{
+        justify-content:flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="top-left">
+      <button class="back-btn" onclick="goBack()">← Back to Library</button>
+      <div>
+        <div class="book-title" id="bookTitle">Book title</div>
+        <div class="book-author" id="bookAuthor">Author name</div>
+      </div>
+    </div>
+    <div style="font-size:.85rem;opacity:.9;">
+      Digital Notes Exchange · Reader
+    </div>
+  </div>
+
+  <div class="layout">
+    <!-- Left: chapter list -->
+    <aside class="sidebar">
+      <div class="sidebar-title">Table of contents</div>
+      <div id="chapterList"></div>
+    </aside>
+
+    <!-- Right: chapter content -->
+    <main class="reader">
+      <div class="toolbar">
+        <button class="toolbar-btn" onclick="highlightSelection()">Highlight selection</button>
+        <button class="toolbar-btn alt" onclick="clearHighlights()">Clear highlights</button>
+        <button class="toolbar-btn" onclick="jumpToBookmark()">Go to Bookmark ★</button>
+        <!-- NEW: Save Offline toggle -->
+        <button class="toolbar-btn" id="offlineBtn" onclick="toggleOffline()">Save Offline</button>
+      </div>
+
+      <!-- Bookmarked chapters mini slide -->
+      <div class="bookmark-strip" id="bookmarkStrip"></div>
+
+      <div class="chapter-heading">
+        <h1 id="chapterTitle">Chapter Title</h1>
+        <div class="chapter-meta" id="chapterMeta"></div>
+        <button id="bookmarkBtn" class="bookmark-btn" onclick="toggleBookmark()">☆ Bookmark this chapter</button>
+      </div>
+
+      <div class="chapter-content" id="chapterContent">
+        Loading chapter...
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function goBack(){
+      window.location.href = "index.html"; // change if your main file has a different name
+    }
+
+    // Load selected book info from localStorage
+    const source = localStorage.getItem("currentBookSource") || "books";
+    const idxStr = localStorage.getItem("currentBookIndex") || "0";
+    const bookIndex = parseInt(idxStr, 10);
+
+    const allBooks = JSON.parse(localStorage.getItem("books")) || [];
+    const myLibrary = JSON.parse(localStorage.getItem("myLibrary")) || [];
+
+    const book = (source === "library" ? myLibrary[bookIndex] : allBooks[bookIndex]) || {
+      title: "Book not found",
+      author: "",
+      chapters: [{title:"",content:"No data available."}]
+    };
+
+    const bookTitleEl = document.getElementById("bookTitle");
+    const bookAuthorEl = document.getElementById("bookAuthor");
+    const chapterListEl = document.getElementById("chapterList");
+    const chapterTitleEl = document.getElementById("chapterTitle");
+    const chapterMetaEl = document.getElementById("chapterMeta");
+    const chapterContentEl = document.getElementById("chapterContent");
+    const bookmarkBtnEl = document.getElementById("bookmarkBtn");
+    const bookmarkStripEl = document.getElementById("bookmarkStrip");
+    const readerEl = document.querySelector(".reader");
+    const offlineBtnEl = document.getElementById("offlineBtn");
+
+    bookTitleEl.textContent = book.title || "Untitled book";
+    bookAuthorEl.textContent = book.author ? ("by " + book.author) : "Unknown author";
+
+    const chapters = Array.isArray(book.chapters) && book.chapters.length
+      ? book.chapters
+      : [{title:"Chapter 1", content:"No chapters were defined for this book."}];
+
+    // ==== keys for saving highlights, bookmarks, offline flag, and last position per book ====
+    const safeKey = (book.title || "Untitled") + "__" + (book.author || "Unknown");
+    const highlightStorageKey = "highlights_" + safeKey;
+    const bookmarkStorageKey  = "bookmarks_" + safeKey;   // ARRAY of chapter indices
+    const offlineStorageKey   = "offline_" + safeKey;     // single flag per book
+
+    function lastPosKey(chIndex){
+      return "lastpos_" + safeKey + "_ch" + chIndex;
+    }
+
+    // load highlights
+    let chapterHtmlMap = {};
+    try {
+      chapterHtmlMap = JSON.parse(localStorage.getItem(highlightStorageKey)) || {};
+    } catch(e){
+      chapterHtmlMap = {};
+    }
+
+    // load bookmarks (array of indices)
+    let bookmarks = [];
+    try {
+      const parsed = JSON.parse(localStorage.getItem(bookmarkStorageKey));
+      if (Array.isArray(parsed)) bookmarks = parsed;
+    } catch(e){}
+
+    // choose starting chapter: first bookmark if exists, else 0
+    let activeChapterIndex =
+      (bookmarks.length > 0 && bookmarks[0] < chapters.length)
+        ? bookmarks[0]
+        : 0;
+
+    function isBookmarked(index){
+      return bookmarks.includes(index);
+    }
+
+    function saveBookmarks(){
+      localStorage.setItem(bookmarkStorageKey, JSON.stringify(bookmarks));
+    }
+
+    function renderChapterList(){
+      chapterListEl.innerHTML = "";
+      chapters.forEach((ch, i) => {
+        const btn = document.createElement("button");
+        let className = "chapter-item";
+        if (i === activeChapterIndex) className += " active";
+        if (isBookmarked(i)) className += " bookmarked";
+        btn.className = className;
+        btn.textContent = ch.title || ("Chapter " + (i+1));
+        btn.onclick = () => {
+          activeChapterIndex = i;
+          renderChapterList();
+          showChapter(i);
+        };
+        chapterListEl.appendChild(btn);
+      });
+    }
+
+    function renderBookmarkStrip(){
+      bookmarkStripEl.innerHTML = "";
+      if (bookmarks.length === 0){
+        return;
+      }
+
+      const label = document.createElement("span");
+      label.className = "bookmark-strip-label";
+      label.textContent = "Bookmarked chapters:";
+      bookmarkStripEl.appendChild(label);
+
+      bookmarks.forEach(chIndex => {
+        if (chIndex < 0 || chIndex >= chapters.length) return;
+        const ch = chapters[chIndex];
+        const chip = document.createElement("button");
+        chip.className = "bookmark-chip";
+        const shortTitle = ch.title || ("Chapter " + (chIndex+1));
+        chip.textContent = "Ch " + (chIndex+1) + ": " + shortTitle;
+        chip.onclick = () => {
+          activeChapterIndex = chIndex;
+          renderChapterList();
+          showChapter(chIndex);
+          if (readerEl){
+            readerEl.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        };
+        bookmarkStripEl.appendChild(chip);
+      });
+    }
+
+    function updateBookmarkButton(){
+      if (!bookmarkBtnEl) return;
+      if (isBookmarked(activeChapterIndex)){
+        bookmarkBtnEl.textContent = "★ Remove bookmark";
+      } else {
+        bookmarkBtnEl.textContent = "☆ Bookmark this chapter";
+      }
+    }
+
+    function restoreScrollPosition(chIndex){
+      if (!readerEl) return;
+      const key = lastPosKey(chIndex);
+      const saved = parseInt(localStorage.getItem(key) || "0", 10);
+      if (!Number.isNaN(saved)){
+        readerEl.scrollTop = saved;
+      }
+    }
+
+    function showChapter(i){
+      const ch = chapters[i];
+      chapterTitleEl.textContent = ch.title || ("Chapter " + (i+1));
+
+      const savedHtml = chapterHtmlMap[i];
+      if (savedHtml){
+        chapterContentEl.innerHTML = savedHtml;
+      } else {
+        chapterContentEl.textContent = ch.content || "";
+      }
+
+      chapterMetaEl.textContent =
+        "Chapter " + (i+1) + (ch.content ? " · " + ch.content.length + " characters" : "");
+
+      updateBookmarkButton();
+
+      // restore last scroll position for this chapter
+      restoreScrollPosition(i);
+    }
+
+    function saveCurrentChapterContent(){
+      chapterHtmlMap[activeChapterIndex] = chapterContentEl.innerHTML;
+      localStorage.setItem(highlightStorageKey, JSON.stringify(chapterHtmlMap));
+    }
+
+    // ==== HIGHLIGHTING ====
+    function highlightSelection(){
+      const selection = window.getSelection();
+      if (!selection.rangeCount) return;
+      const range = selection.getRangeAt(0);
+
+      if (!chapterContentEl.contains(range.commonAncestorContainer)){
+        alert("Please select text inside the chapter.");
+        return;
+      }
+      if (range.collapsed) return;
+
+      const mark = document.createElement("mark");
+      try {
+        range.surroundContents(mark);
+      } catch(e){
+        alert("That selection is a bit complex. Try highlighting a smaller part.");
+        return;
+      }
+      selection.removeAllRanges();
+      saveCurrentChapterContent();
+    }
+
+    function clearHighlights(){
+      const ch = chapters[activeChapterIndex];
+      chapterContentEl.textContent = ch.content || "";
+      delete chapterHtmlMap[activeChapterIndex];
+      localStorage.setItem(highlightStorageKey, JSON.stringify(chapterHtmlMap));
+    }
+
+    // ==== BOOKMARK (multi) ====
+    function toggleBookmark(){
+      if (isBookmarked(activeChapterIndex)){
+        // remove bookmark
+        bookmarks = bookmarks.filter(i => i !== activeChapterIndex);
+      } else {
+        bookmarks.push(activeChapterIndex);
+        bookmarks = Array.from(new Set(bookmarks)).sort((a,b)=>a-b);
+      }
+      saveBookmarks();
+      renderChapterList();
+      renderBookmarkStrip();
+      updateBookmarkButton();
+    }
+
+    // ==== GO TO BOOKMARK ====
+    function jumpToBookmark() {
+      if (!bookmarks.length) {
+        alert("You have no bookmarked chapters for this book.");
+        return;
+      }
+
+      const first = bookmarks[0];
+      if (first < 0 || first >= chapters.length){
+        alert("Bookmark data is invalid.");
+        return;
+      }
+
+      activeChapterIndex = first;
+      renderChapterList();
+      showChapter(activeChapterIndex);
+
+      if (readerEl){
+        readerEl.scrollTo({
+          top: 0,
+          behavior: "smooth"
+        });
+      }
+    }
+
+    // ==== LAST READ POSITION (scroll saving) ====
+    function saveScrollPosition(chIndex){
+      if (!readerEl) return;
+      const key = lastPosKey(chIndex);
+      localStorage.setItem(key, String(readerEl.scrollTop));
+    }
+
+    if (readerEl){
+      readerEl.addEventListener("scroll", () => {
+        saveScrollPosition(activeChapterIndex);
+      });
+    }
+
+    // ==== SAVE OFFLINE TOGGLE (visual only) ====
+    function updateOfflineButton(){
+      if (!offlineBtnEl) return;
+      const isSaved = !!localStorage.getItem(offlineStorageKey);
+      if (isSaved){
+        offlineBtnEl.textContent = "Saved Offline ✓";
+        offlineBtnEl.classList.add("offline-saved");
+      } else {
+        offlineBtnEl.textContent = "Save Offline";
+        offlineBtnEl.classList.remove("offline-saved");
+      }
+    }
+
+    function toggleOffline(){
+      const isSaved = !!localStorage.getItem(offlineStorageKey);
+      if (isSaved){
+        localStorage.removeItem(offlineStorageKey);
+      } else {
+        localStorage.setItem(offlineStorageKey, "true");
+      }
+      updateOfflineButton();
+    }
+
+    // init
+    renderChapterList();
+    renderBookmarkStrip();
+    showChapter(activeChapterIndex);
+    updateOfflineButton();
+
+    // expose to window (optional)
+    window.highlightSelection = highlightSelection;
+    window.clearHighlights = clearHighlights;
+    window.toggleBookmark = toggleBookmark;
+    window.jumpToBookmark = jumpToBookmark;
+    window.toggleOffline = toggleOffline;
+  </script>
+</body>
+</html>

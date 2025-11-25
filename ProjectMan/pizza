@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jay Ann Remorosa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+    body {
+        opacity: 0;
+        animation: fadeInBody 2s forwards;
+    }
+
+    @keyframes fadeInBody {
+        0% {
+            opacity: 0;
+        }
+    100% {
+        opacity: 1;
+    }
+}
+
+        footer {
+            background-color: #D1A0A1;
+            color: #333;
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        #loginContainer {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(C:\uwu\coverpizza1.jpg) no-repeat center center/cover;
+    display: flex; 
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease;
+    }
+
+    /* Styling the login form container */
+    .login-form {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+        transition: transform 0.3s ease;
+    }
+
+    .login-form h2 {
+        font-family: 'Arial', sans-serif;
+        color: #e74c3c;
+        margin-bottom: 20px;
+        font-size: 28px;
+        text-transform: uppercase;
+        font-weight: bold;
+    }
+
+    /* Input fields */
+    .login-form input {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 16px;
+        transition: border-color 0.3s ease;
+    }
+
+    /* Focus effect on inputs */
+    .login-form input:focus {
+        border-color: #e74c3c;
+        outline: none;
+    }
+
+    /* Login button styling */
+    .login-form button {
+        width: 100%;
+        padding: 12px;
+        background-color: #e74c3c;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    /* Hover effect on the login button */
+    .login-form button:hover {
+        background-color: #c0392b;
+    }
+
+    /* Button focus effect */
+    .login-form button:focus {
+        outline: none;
+    }
+
+    /* Adding animation to the login form */
+    @keyframes fadeInUp {
+        0% {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Apply animation to login form */
+    .login-form {
+        animation: fadeInUp 0.7s ease-out;
+    }
+
+        /* Navigation (hidden until login) */
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color:  #e74c3c;
+            display: none;
+        }
+        nav a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+        transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        nav a:hover {
+        transform: scale(1.1); /* Slightly enlarges the link */
+        color: #fff;
+        background-color: #e74c3c; /* Change background color on hover */
+    }
+        section {
+            padding: 20px;
+            margin: 20px;
+            display: none;
+        }
+    
+    /* Add animation for each section */
+    section {
+        opacity: 0;
+        transform: translateY(50px); /* Slide from below */
+        animation: fadeInUp 1s forwards;
+    }
+
+    /* Animation keyframes for fade-in and slide-up */
+    @keyframes fadeInUp {
+        0% {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+       100% {
+            opacity: 1;
+            transform: translateY(0);
+       }
+    }
+    
+    /* Staggered animation delays for sections */
+        section:nth-child(1) {
+            animation-delay: 0s;
+        }
+        section:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+        section:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+        section:nth-child(4) {
+            animation-delay: 0.9s;
+        }
+
+    </style>
+</head>
+<body>
+     <!-- Header -->
+     <header>
+        <h1>Pizza Pal Delivery Service</h1>
+    </header>
+</body>
+</html>
+        <style>
+            header { 
+                background-image: url("C:/Users/ASUS/Downloads/pizza-1.jpg"); /* Use a relative path */
+                background-size: cover;
+                background-position: center;
+                color: white;
+                text-align: center;
+                padding: 40px;
+                height: 300px; /* Ensuring a height for the header */
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                position: relative;
+            }
+    
+            h1 {
+                font-size: 3rem;
+                font-family: 'Arial', sans-serif;
+                font-weight: bold;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5); 
+            }
+    
+            @media (max-width: 768px) {
+                header {
+                    height: 300px;
+                }
+    
+                h1 {
+                    font-size: 2.5rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+       
+    <!-- Login Form -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-form">
+            <h2>Login</h2>
+            <input type="email" id="email" placeholder="Enter your email" required>
+            <input type="password" id="password" placeholder="Enter your password" required>
+            <button onclick="login()">Login</button>
+            <p>Don't have an account? <a href="#">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- Navigation (hidden until login) -->
+    <nav id="navigation">
+        <a onclick="showSection('home')">Home</a>
+        <a onclick="showSection('about')">About Us</a>
+        <a onclick="showSection('menu')">Menu</a>
+        <a onclick="showSection('cart')">Cart</a>
+        <a onclick="showSection('contact')">Contact Us</a>
+        <a onclick="showSection('gallery')">Gallery</a>
+        <a onclick="showSection('faq')">FAQ</a>
+        <a onclick="showSection('logout')">Logout</a>
+    </nav>
+
+    <!-- Sections (hidden until login) -->
+  <section id="home" style="padding: 60px 20px; text-align: center; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); background-color: #F5F5DC; position: relative;">
+    <div style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: -1;">
+    </div>
+
+    <h2 style="font-family: 'Arial', sans-serif; font-size: 40px; font-weight: bold; text-transform: uppercase; margin-bottom: 20px; letter-spacing: 2px; color: #000000; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);">
+        Welcome to Pizza Pal
+    </h2>
+
+    <p style="font-family: 'Georgia', serif; font-size: 20px; line-height: 1.6; max-width: 700px; margin: 0 auto; color: black; opacity: 0.9; background-color: rgba(255, 255, 255, 0.7); padding: 20px; border-radius: 8px;">
+        Craving pizza? Pizza Pal has got you covered. Order your favorite pizza online and get it delivered straight to your door! Browse our menu, choose your pizza, and enjoy delicious pizza today. Your perfect pizza is just a click away.
+    </p>
+
+    <div style="margin-top: 30px;">
+        <a onclick="showSection('menu')" style="font-size: 18px; padding: 12px 24px; background-color: #e74c3c; color: white; border: none; border-radius: 4px; text-decoration: none; transition: background-color 0.3s; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);">
+            Explore Our Menu
+        </a>
+    </div>
+</section>
+
+    <section id="about" style="background-color: #F5F5DC; padding: 60px 0; color: #333; font-family: 'Poppins', Arial, sans-serif; box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.1);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+        <!-- Section Title -->
+        <h2 style="text-align: center; color: #e74c3c; font-size: 40px; margin-bottom: 30px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px;">About Us</h2>
+        
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; animation: fadeIn 1s ease-in;">
+            <div style="flex: 1; padding-right: 20px;">
+                <p style="font-size: 18px; line-height: 1.8; text-align: justify; font-weight: 400; color: #555; transition: color 0.3s ease;">
+                    At Pizza Pal, we bring you the best pizzas made with fresh ingredients and baked to perfection. 
+                    Our fast delivery ensures that your pizza reaches you hot and fresh! Whether you crave a classic Margherita, 
+                    a hearty Meat Lover's pizza, or a unique Mango Bacon pizza, we've got something for everyone!
+                </p>
+                
+                <p style="font-size: 18px; line-height: 1.8; text-align: justify; font-weight: 400; color: #555; transition: color 0.3s ease;">
+                    We pride ourselves on providing high-quality food and top-notch customer service. Pizza Pal isn't just a pizza place; 
+                    it's a community, bringing people together over great food and moments.
+                </p>
+            </div>
+
+            <div style="flex: 1; padding-left: 20px;">
+                <img src="C:\Users\ASUS\Downloads\pizza-1.jpg"alt="aboutpizza" style="width: 100%; border-radius: 8px; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); transition: transform 0.3s ease-in-out; cursor: pointer;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+        </div>
+
+        <!-- Founder Section -->
+        <div style="margin-top: 40px; display: flex; justify-content: center; align-items: center; animation: fadeIn 1s ease-in;">
+            <div style="flex: 1; text-align: center;">
+                <!-- Image of the founder -->
+                <img src="C:/Users/ASUS/Downloads/jl.jpg" alt="Jay Ann S.Remorosa" style="width: 200px; height: 200px; object-fit: cover; border-radius: 50%; box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); transition: transform 0.3s ease-in-out; cursor: pointer;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                
+                <!-- Founder Name and Title -->
+                <h3 style="font-size: 28px; color: #e74c3c; margin-top: 20px; font-weight: 600; text-transform: capitalize;">Jay Ann S. Remorosa</h3>
+                <p style="font-size: 18px; color: #555; font-weight: 400;">Founder & Owner of Pizza Pal</p>
+
+                <!-- Story of the Founder -->
+                <p style="font-size: 20px; line-height: 1.6; color: #555; font-weight: 400; text-align: center;">
+                    <strong>The Story of Pizza Pal: From Passion to Plate</strong>
+                </p>
+                <p style="font-size: 20px; line-height: 1.6; color: #555; font-weight: 400; text-align: justify;">
+                    Our story began with a simple love for great food, especially pizza. Jay Ann S. Remorosa, the founder and owner of Pizza Pal, had always been passionate about food—specifically pizza. She spent years perfecting her recipes, using only the finest ingredients and experimenting with different flavors to create the ultimate pizza experience.
+                </p>
+                <p style="font-size: 20px; line-height: 1.6; color: #555; font-weight: 400; text-align: justify;">
+                    It all started in her home kitchen, where friends and family were often treated to her delicious creations. Word spread quickly, and soon, what began as a hobby grew into a dream of opening a pizza place that offered not just tasty pizza, but a place for people to connect and share meals together.
+                </p>
+                <p style="font-size: 20px; line-height: 1.6; color: #555; font-weight: 400; text-align: justify;">
+                    In 2015, Jay Ann took the leap and opened Pizza Pal. With a focus on high-quality ingredients, fast delivery, and exceptional customer service, Pizza Pal quickly became a local favorite. Each pizza is made with love, baked fresh to order, and delivered hot and ready to be enjoyed.
+                </p>
+                <p style="font-size: 20px; line-height: 1.6; color: #555; font-weight: 400; text-align: justify;">
+                    Jay Ann’s vision was simple: to make Pizza Pal a place where everyone could feel at home. Whether you're picking up a pizza for a family dinner, ordering for a party, or enjoying a quiet night in, Pizza Pal has always been about bringing people together over the love of great food.
+                </p>
+                <p style="font-size: 20px; line-height: 1.6; color: #555; font-weight: 400; text-align: justify;">
+                    Now, years later, Pizza Pal continues to grow, and Jay Ann's commitment to quality and community remains the heart of the brand. As the business expands, Angelica remains focused on keeping that original spark alive—offering the best pizzas and the warmest service, every day.
+                </p>
+            </div>
+        </div>
+
+        <!-- Mission Section -->
+        <div style="margin-top: 40px; text-align: center; animation: fadeIn 1s ease-in;">
+            <h3 style="color: #e74c3c; font-size: 32px; margin-bottom: 20px; font-weight: 600;">Our Mission</h3>
+            <p style="font-size: 20px; line-height: 1.6; color: #555; font-weight: 400;">
+                Our mission at Pizza Pal is simple: to serve the best pizza, made with love and fresh ingredients,
+                and to deliver an experience that makes every customer feel like a part of our pizza family.
+            </p>
+        </div>
+
+        <!-- Core Values Section -->
+        <div style="margin-top: 40px; text-align: center; animation: fadeIn 1s ease-in;">
+            <h3 style="color: #e74c3c; font-size: 32px; margin-bottom: 20px; font-weight: 600;">Our Core Values</h3>
+            <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+                <div style="flex: 1 0 250px; text-align: center; transition: transform 0.3s ease;">
+                    <i class="fa fa-heart" style="font-size: 45px; color: #e74c3c; transition: color 0.3s ease;"></i>
+                    <h4 style="font-size: 22px; color: #333;">Quality</h4>
+                    <p style="font-size: 18px; color: #555;">We never compromise on quality. Every pizza is made with the finest ingredients.</p>
+                </div>
+                <div style="flex: 1 0 250px; text-align: center; transition: transform 0.3s ease;">
+                    <i class="fa fa-truck" style="font-size: 45px; color: #e74c3c; transition: color 0.3s ease;"></i>
+                    <h4 style="font-size: 22px; color: #333;">Speed</h4>
+                    <p style="font-size: 18px; color: #555;">Fast delivery is our promise. Enjoy your pizza hot and fresh, right at your doorstep.</p>
+                </div>
+                <div style="flex: 1 0 250px; text-align: center; transition: transform 0.3s ease;">
+                    <i class="fa fa-users" style="font-size: 45px; color: #e74c3c; transition: color 0.3s ease;"></i>
+                    <h4 style="font-size: 22px; color: #333;">Community</h4>
+                    <p style="font-size: 18px; color: #555;">Pizza Pal is more than just pizza. We bring people together and build strong connections.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    @keyframes fadeIn {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes hoverIcon {
+        0% { transform: scale(1); }
+        100% { transform: scale(1.1); }
+    }
+
+    .fa:hover {
+        animation: hoverIcon 0.3s ease forwards;
+        color: #e74c3c;
+    }
+
+    /* Add smooth transitions for text and images */
+    p, h3, h4 {
+        transition: color 0.3s ease;
+    }
+
+    /* Adding hover effect for text */
+    p:hover, h3:hover, h4:hover {
+        color: #e74c3c;
+    }
+</style>
+
+<section id="menu" style="background-color: #F5F5DC; padding: 50px 20px; text-align: center;">
+    <h2 style="font-family: 'Arial', sans-serif; font-size: 36px; color: #e74c3c; margin-bottom: 40px; 
+    text-transform: uppercase; 
+    font-weight: bold; 
+    letter-spacing: 2px;
+    animation: bounceIn 1s ease-out;">
+    Our Pizza Menu
+    </h2>
+
+    <div class="menu-items" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+
+        <!-- Example of Menu Item -->
+        <!-- Creamy Cheese Pizza -->
+        <div class="menu-item" style="background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;">
+            <img src="C:/Users/ASUS/Downloads/cheesy.jpg" alt="cheesy" style="width: 100%; height: auto; border-radius: 8px;transition: transform 0.3s ease;">
+            <h3 style="font-size: 24px; color: #333; margin-top: 10px;">Creamy Cheese Pizza</h3>
+            <p style="font-size: 16px; color: #777;">Cream Cheese</p>
+            <p style="font-size: 18px; color: #e74c3c; font-weight: bold;">Php469.00</p>
+            <button class="add-to-cart" data-name="Creamy Cheese Pizza" data-price="469.00" data-img="C:/Users/ASUS/Downloads/cheesy.jpg" style="background-color: #e74c3c; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+                Add to my order
+            </button>
+        </div>
+
+        <!-- Margherita Pizza -->
+        <div class="menu-item" style="background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;">
+            <img src="C:/Users/ASUS/Downloads/margarita.jpg" alt="marg" style="width: 100%; height: auto; border-radius: 8px; transition: transform 0.3s ease;">
+            <h3 style="font-size: 24px; color: #333; margin-top: 10px;">Margherita Pizza</h3>
+            <p style="font-size: 16px; color: #777;">Classic tomato, mozzarella, and basil</p>
+            <p style="font-size: 18px; color: #e74c3c; font-weight: bold;">Php359.00</p>
+            <button class="add-to-cart" data-name="Margherita Pizza" data-price="359.00" data-img="C:/Users/ASUS/Downloads/margarita.jpg"  style="background-color: #e74c3c; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+                Add to my order
+            </button>
+        </div>
+
+        <!-- Vegetarian Pizza -->
+    <div class="menu-item" style="background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;">
+        <img src="C:/Users/ASUS/Downloads/veggie.jpg"alt="veggie" style="width: 100%; height: auto; border-radius: 8px; transition: transform 0.3s ease;">
+        <h3 style="font-size: 24px; color: #333; margin-top: 10px;">Vegetarian Pizza</h3>
+        <p style="font-size: 16px; color: #777;">A blend of fresh veggies and cheese</p>
+        <p style="font-size: 18px; color: #e74c3c; font-weight: bold;">Php329.00</p>
+        <button class="add-to-cart" data-name="Vegetarian Pizza" data-price="329.00" data-img="C:/Users/ASUS/Downloads/veggie.jpg" style="background-color: #e74c3c; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+            Add to my order
+        </button>
+    </div>
+
+    <!-- Creamy Cucumber Spinach Pizza -->
+        <div class="menu-item" style="background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;">
+            <img src="C:/Users/ASUS/Downloads/spinach.jpg" alt="soinach" style="width: 100%; height: auto; border-radius: 8px;transition: transform 0.3s ease;">
+            <h3 style="font-size: 24px; color: #333; margin-top: 10px;">Creamy Cucumber Spinach Pizza</h3>
+            <p style="font-size: 16px; color: #777;">Cream Cheese Mix, Cucumber & Garlic Bits</p>
+            <p style="font-size: 18px; color: #e74c3c; font-weight: bold;">Php469.00</p>
+        <button class="add-to-cart" data-name="Creamy Cucumber Spinach Pizza" data-price="469.00" data-img="C:/Users/ASUS/Downloads/spinach.jpg" style="background-color: #e74c3c; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+           Add to my order
+        </button>
+        </div>
+
+        <!-- BBQ Chicken Pizza -->
+        <div class="menu-item" style="background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;">
+            <img src="C:/Users/ASUS/Downloads/bbqchicken.jpg" alt="barbeque" style="width: 100%; height: auto; border-radius: 8px; transition: transform 0.3s ease;">
+            <h3 style="font-size: 24px; color: #333; margin-top: 10px;">BBQ Chicken Pizza</h3>
+            <p style="font-size: 16px; color: #777;">Chicken, barbecue sauce, onions, and cheese</p>
+            <p style="font-size: 18px; color: #e74c3c; font-weight: bold;">Php329.00</p>
+            <button class="add-to-cart" data-name="BBQ Chicken Pizza" data-price="329.00" data-img="C:/Users/ASUS/Downloads/bbqchicken.jpg"  style="background-color: #e74c3c; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+                Add to my order
+            </button>
+        </div>
+
+       <!-- Meat Supreme Pizza -->
+        <div class="menu-item" style="background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;">
+            <img src= "C:/Users/ASUS/Downloads/meat.jpg" alt="meat" style="width: 100%; height: auto; border-radius: 8px;transition: transform 0.3s ease;">
+            <h3 style="font-size: 24px; color: #333; margin-top: 10px;">Meat Supreme Pizza</h3>
+            <p style="font-size: 16px; color: #777;">Pepperoni, sausage, bacon, and more</p>
+            <p style="font-size: 18px; color: #e74c3c; font-weight: bold;">Php459.00</p>
+        <button class="add-to-cart" data-name="Meat Supreme Pizza" data-price="459.00" data-img="C:/Users/ASUS/Downloads/meat.jpg"  style="background-color: #e74c3c; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+            Add to my order
+        </button>
+        </div>
+
+    <!-- Ham Delight Pizza -->
+        <div class="menu-item" style="background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;">
+            <img src="C:/Users/ASUS/Downloads/ham.jpg"  alt="ham" style="width: 100%; height: auto; border-radius: 8px;transition: transform 0.3s ease;">
+            <h3 style="font-size: 24px; color: #333; margin-top: 10px;">Ham Delight Pizza</h3>
+            <p style="font-size: 16px; color: #777;">All Ham</p>
+            <p style="font-size: 18px; color: #e74c3c; font-weight: bold;">Php459.00</p>
+        <button class="add-to-cart" data-name="Ham Delight Pizza" data-price="459.00" data-img="C:/Users/ASUS/Downloads/ham.jpg" style="background-color: #e74c3c; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+            Add to my order
+        </button>
+        </div>
+
+    <!-- Mango Bacon Pizza -->
+        <div class="menu-item" style="background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;">
+            <img src="C:/Users/ASUS/Downloads/mango.jpg"  alt="mango" style="width: 100%; height: auto; border-radius: 8px;transition: transform 0.3s ease;">
+            <h3 style="font-size: 24px; color: #333; margin-top: 10px;">Mango Bacon Pizza</h3>
+            <p style="font-size: 16px; color: #777;"> Cream cheese, Mango, Bacon & Green Bell</p>
+            <p style="font-size: 18px; color: #e74c3c; font-weight: bold;">Php469.00</p>
+            <button class="add-to-cart" data-name="Mango Bacon Pizza" data-price="469.00" data-img="C:/Users/ASUS/Downloads/mango.jpg"  style="background-color: #e74c3c; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+            Add to my order
+        </button>
+        </div>
+
+    <!-- Pepperoni Pizza -->
+        <div class="menu-item" style="background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;">
+            <img src="C:/Users/ASUS/Downloads/pepperoni.jpg" alt="pepp" style="width: 100%; height: auto; border-radius: 8px; transition: transform 0.3s ease;">
+            <h3 style="font-size: 24px; color: #333; margin-top: 10px;">Pepperoni Pizza</h3>
+            <p style="font-size: 16px; color: #777;">Delicious pepperoni with mozzarella and tomato sauce</p>
+            <p style="font-size: 18px; color: #e74c3c; font-weight: bold;">Php359.00</p>
+            <button class="add-to-cart" data-name="Pepperoni Pizza" data-price="359.00" data-img="C:/Users/ASUS/Downloads/pepperoni.jpg" style="background-color: #e74c3c; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+                Add to my order
+            </button>
+        </div>
+
+    <!-- Yummy Hotdog Pizza -->
+        <div class="menu-item" style="background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;">
+            <img src="C:/Users/ASUS/Downloads/hotdog.jpg" alt="hotdog" style="width: 100%; height: auto; border-radius: 8px;transition: transform 0.3s ease;">
+            <h3 style="font-size: 24px; color: #333; margin-top: 10px;">Yummy Hotdog Pizza</h3>
+            <p style="font-size: 16px; color: #777;">Cheese and Hotdog</p>
+            <p style="font-size: 18px; color: #e74c3c; font-weight: bold;">Php299.00</p>
+        <button class="add-to-cart" data-name="Yummy Hotdog Pizza" data-price="299.00" data-img="C:/Users/ASUS/Downloads/hotdog.jpg" style="background-color: #e74c3c; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+         Add to my order 
+        </button>
+       </div>
+    
+    <!-- Chizzo Trio Pizza -->
+        <div class="menu-item" style="background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;">
+            <img src="C:/Users/ASUS/Downloads/cheesy.jpg" alt="cheese" style="width: 100%; height: auto; border-radius: 8px;transition: transform 0.3s ease;">
+            <h3 style="font-size: 24px; color: #333; margin-top: 10px;">Chizzo Trio Pizza</h3>
+            <p style="font-size: 16px; color: #777;">Quickmelt, Mozarilla & Cheddar Cheese</p>
+            <p style="font-size: 18px; color: #e74c3c; font-weight: bold;">Php399.00</p>
+        <button class="add-to-cart" data-name="Chizzo Trio Pizza" data-price="399.00" data-img="C:/Users/ASUS/Downloads/cheesy.jpg" style="background-color: #e74c3c; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;">
+         Add to my order
+        </button>
+        </div>
+</section>
+
+<section id="cart">
+    <h2>Your Cart</h2>
+    <div id="cart-items">
+        <!-- Cart items will appear here -->
+    </div>
+    <div id="total">
+        <p><strong>Total: Php 0.00</strong></p>
+    </div>
+    <a href="checkout_page.html" class="button checkout-button">Checkout</a>
+</section>
+
+<script>
+    // Initialize cart as an empty array
+    let cart = [];
+
+    // Function to add item to the cart with quantity
+    function addToCart(name, price, img) {
+        // Check if the item already exists in the cart
+        const existingItemIndex = cart.findIndex(item => item.name === name);
+
+        if (existingItemIndex !== -1) {
+            // If the item exists, increase the quantity
+            cart[existingItemIndex].quantity += 1;
+        } else {
+            // If the item does not exist, add it as a new item with quantity 1
+            const item = { name, price: parseFloat(price), img, quantity: 1 };
+            cart.push(item);
+        }
+        updateCart(); // Update the cart UI
+        showConfirmation(name);
+    }
+
+    // Function to remove item from the cart
+    function removeFromCart(index) {
+        cart.splice(index, 1); // Remove the item at the given index
+        updateCart(); // Update the cart display
+    }
+
+    // Function to update the cart UI
+    function updateCart() {
+        const cartItemsDiv = document.getElementById("cart-items");
+        const totalDiv = document.getElementById("total");
+        cartItemsDiv.innerHTML = ""; // Clear previous cart items
+        let total = 0;
+
+        // Loop through cart items and display them
+        cart.forEach((item, index) => {
+            const itemDiv = document.createElement("div");
+            itemDiv.classList.add("cart-item");
+            itemDiv.innerHTML = `
+                <div style="display: flex; justify-content: space-between; padding: 10px;">
+                    <img src="${item.img}" alt="${item.name}" style="width: 50px; height: auto; margin-right: 10px;">
+                    <p>${item.name} x${item.quantity}</p>
+                    <p>Php ${(item.price * item.quantity).toFixed(2)}</p>
+                    <button class="remove-item" onclick="removeFromCart(${index})" style="background-color: #e74c3c; color: white; border: none; padding: 5px 10px; cursor: pointer;">Remove</button>
+                </div>
+            `;
+            cartItemsDiv.appendChild(itemDiv);
+            total += item.price * item.quantity; // Add total price for each item
+        });
+
+        // Update the total price
+        totalDiv.innerHTML = `<p><strong>Total: Php ${total.toFixed(2)}</strong></p>`;
+    }
+
+    // Function to show a confirmation message when an item is added to the cart
+    function showConfirmation(itemName) {
+        const confirmationMessage = document.createElement("div");
+        confirmationMessage.innerHTML = `<p>${itemName} added to your cart!</p>`;
+        confirmationMessage.style.position = "fixed";
+        confirmationMessage.style.bottom = "20px";
+        confirmationMessage.style.left = "50%";
+        confirmationMessage.style.transform = "translateX(-50%)";
+        confirmationMessage.style.backgroundColor = "#e74c3c";
+        confirmationMessage.style.color = "#fff";
+        confirmationMessage.style.padding = "10px 20px";
+        confirmationMessage.style.borderRadius = "5px";
+        confirmationMessage.style.fontSize = "16px";
+        confirmationMessage.style.zIndex = "9999";
+    
+        document.body.appendChild(confirmationMessage);
+    
+        // Remove the confirmation message after 3 seconds
+        setTimeout(() => {
+            confirmationMessage.remove();
+        }, 3000);
+    }
+
+    // Attach event listeners to all "Add to Cart" buttons
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', function () {
+            const name = this.getAttribute('data-name');
+            const price = this.getAttribute('data-price');
+            const img = this.getAttribute('data-img');
+            addToCart(name, price, img);
+        });
+    });
+</script>
+
+<style>
+    #cart {
+        background-color: #F5F5DC;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        max-width: 900px;
+        margin: 20px auto;
+        font-family: 'Arial', sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #cart h2 {
+        font-size: 28px;
+        color: #333;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    #cart-items {
+        background-color: #fff;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        width: 100%;
+    }
+
+    .cart-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px;
+        border-bottom: 1px solid #f0f0f0;
+        box-sizing: border-box;
+    }
+
+    .cart-item img {
+        width: 60px;
+        height: auto;
+        max-width: 100%;
+        margin-right: 10px;
+        border-radius: 5px;
+    }
+
+    .cart-item p {
+        margin: 0;
+        font-size: 18px;
+        color: #000000;
+        margin-right: 20px;
+    }
+
+    .remove-item {
+        background-color: #e74c3c;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+        font-size: 14px;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+    }
+
+    .remove-item:hover {
+        background-color: #c0392b;
+    }
+
+    .remove-item:active {
+        background-color: #d35400;
+    }
+
+    .checkout-button {
+        display: block;
+        width: 100%;
+        background-color: #e74c3c;
+        color: white;
+        padding: 15px 0;
+        border: none;
+        border-radius: 5px;
+        font-size: 18px;
+        text-align: center;
+        text-decoration: none;
+        margin-top: 20px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .checkout-button:hover {
+        background-color: #c0392b;
+    }
+
+    .checkout-button:active {
+        background-color: #d35400;
+    }
+</style>
+
+    <section id="contact">
+    <h2>Contact Us</h2>
+    <p>If you have any questions or need assistance, feel free to reach out to us! </p>
+    
+    <!-- Contact details -->
+    <div class="contact-details">
+        <p><strong>Email:</strong> anneremorosa2604@gmail.com</p>
+        <p><strong>Phone:</strong> 09360797266</p>
+    </div>
+    
+    <!-- Social media links -->
+    <div class="social-media">
+        <h3>Follow us on social media:</h3>
+        <a href="https://www.facebook.com/shainedrea.bonifacio" target="_blank" class="social-icon facebook" title="Follow us on Facebook">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Facebook_f_logo_%282019%29.svg/512px-Facebook_f_logo_%282019%29.svg.png" alt="Facebook" width="40" height="40">
+        </a>
+        <a href="https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2Fizz.zanne%3Figsh%3DMWRxNHB2aW40bDVvaw%253D%253D%26fbclid%3DIwZXh0bgNhZW0CMTAAAR37B1XrgfSApbdL7jXgAfIFaWkVnAvb3jHTUaDe09ePMSCEv9PhXmmOZPY_aem_-r7--cWqTmMrzuxU0Z_tSw&h=AT2JLJn5V1FrP1jf_YiPy3x3Rytt0BlyShHrpxRXsc1wElQMZSB-D052ByHdn5lDEIo-WJ61Fxo18Nzo8fLTZEnN0boFrQZC066kxIOI3K-sOmz9xL9l-qJLEQjwT2vufRSzaA" target="_blank" class="social-icon instagram" title="Follow us on Instagram">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Instagram_logo_2022.svg/512px-Instagram_logo_2022.svg.png" alt="Instagram" width="40" height="40">
+        </a>
+    </div>
+</section>
+
+<style>
+
+    #contact {
+    background-color: #F5F5DC;
+    padding: 40px;
+    max-width: 700px;
+    margin: 50px auto;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#contact h2 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+#contact p {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.contact-details p {
+    font-size: 1.1rem;
+    color: #333;
+    margin: 10px 0;
+    text-align: center;
+}
+
+.contact-details strong {
+    color: #ff6347;
+}
+
+.social-media {
+    margin-top: 30px;
+}
+
+.social-media h3 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.social-icon {
+    margin: 0 15px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.social-icon img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
+
+.social-icon.facebook:hover {
+    transform: scale(1.1) rotate(15deg);
+}
+
+.social-icon.instagram:hover {
+    transform: scale(1.1) rotate(-15deg); 
+}
+
+</style>
+
+    <section id="gallery">
+    <h2>Our Delicious Pizzas</h2>
+    <p>Take a look at some of our delicious pizzas:</p>
+    <div class="gallery-container">
+    <img src="C:\Users\ASUS\Downloads\cheesy.jpg" alt="cheese" class="gallery-item">
+    <img src="C:\Users\ASUS\Downloads\margarita.jpg" alt="marg" class="gallery-item">
+    <img src="C:\Users\ASUS\Downloads\spinach.jpg" alt="soinach" class="gallery-item">
+    <img src= "C:\Users\ASUS\Downloads\veggie.jpg"alt="veggie" class="gallery-item">
+    <img src="C:\Users\ASUS\Downloads\pepperoni.jpg" alt="pepp" class="gallery-item">
+    <img src="C:\Users\ASUS\Downloads\meat.jpg" alt="meat" class="gallery-item">
+     <img src="C:\Users\ASUS\Downloads\mango.jpg" alt="mango" class="gallery-item">
+    <img src="C:\Users\ASUS\Downloads\ham.jpg" alt="ham" class="gallery-item">
+    <img src="C:\Users\ASUS\Downloads\bbqchicken.jpg"alt="barbeque" class="gallery-item">
+    <img src="C:\Users\ASUS\Downloads\cheesy.jpg" alt="cheesy" class="gallery-item">
+     <img src="C:\Users\ASUS\Downloads\hotdog.jpg" alt= "hotdog" class="gallery-item">
+    </div>
+</section>
+
+<style>
+    #gallery {
+        text-align: center;
+        padding: 40px 10px;
+        background-color: #F5F5DC;
+    }
+
+    #gallery h2 {
+        font-size: 2.5em;
+        color: #f79c42;
+        margin-bottom: 10px;
+    }
+
+    #gallery p {
+        font-size: 1.2em;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    .gallery-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        justify-items: center;
+    }
+
+    .gallery-item {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* Hover effects on images */
+    .gallery-item:hover {
+        transform: scale(1.1); 
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); 
+        opacity: 0.9; 
+    }
+
+    @media (max-width: 768px) {
+        #gallery h2 {
+            font-size: 2em;
+        }
+
+        .gallery-container {
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            width: 90%;
+        }
+    }
+</style>
+
+   <section id="faq">
+    <h2>Frequently Asked Questions</h2>
+    
+    <div class="faq-item">
+        <div class="question-box">
+            <p class="question"><strong>1. How do I place an order?</strong></p>
+        </div>
+        <div class="answer-box">
+            <p class="answer">Simply browse our menu, choose your pizza, and click the "Order Now" button to complete your purchase.</p>
+        </div>
+    </div>
+    
+    <div class="faq-item">
+        <div class="question-box">
+            <p class="question"><strong>2. How long will it take to receive my pizza?</strong></p>
+        </div>
+        <div class="answer-box">
+            <p class="answer">We aim to deliver your pizza within 30 minutes, depending on the distance.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-box">
+            <p class="question"><strong>3. Do you offer discounts or promotions?</strong></p>
+        </div>
+        <div class="answer-box">
+            <p class="answer">Yes! Keep an eye on our Special Offers section for limited-time deals and discounts.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-box">
+            <p class="question"><strong>4. Can I cancel my order after placing it?</strong></p>
+        </div>
+        <div class="answer-box">
+            <p class="answer">Orders can only be canceled before they are prepared. Please contact us immediately if you wish to cancel.</p>
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question-box">
+            <p class="question"><strong>5. Do you offer vegetarian options?</strong></p>
+        </div>
+        <div class="answer-box">
+            <p class="answer">Yes! We have several vegetarian pizzas available on our menu.</p>
+        </div>
+    </div>
+</section>
+
+<style>
+    #faq {
+        background-color: #F5F5DC;
+        padding: 40px;
+        border-radius: 8px;
+        max-width: 800px;
+        margin: 0 auto;
+        font-family: Arial, sans-serif;
+    }
+
+    #faq h2 {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 20px;
+        color: #343a40;
+    }
+
+    .faq-item {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 15px;
+        border-radius: 8px;
+    }
+
+    .question-box, .answer-box {
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: background-color 0.3s ease;
+    }
+
+    .question-box {
+        background-color: tomato;
+        color: white;
+    }
+
+    .answer-box {
+        background-color: #f1f1f1;
+        color: #495057;
+    }
+
+    .question {
+        font-weight: bold;
+        font-size: 1.1rem;
+    }
+
+    .answer {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .faq-item:hover .question-box {
+        background-color: darkred; 
+    }
+
+    .faq-item:hover .answer-box {
+        background-color: #e2e2e2;
+    }
+</style>
+
+   <section id="logout">
+    <div class="logout-container">
+        <h2>Logout</h2>
+        <p>We're sad to see you go! Click below to logout and return to the login page.</p>
+        <button onclick="logout()" class="logout-button">Logout</button>
+    </div>
+</section>
+
+<style>
+    
+/* Styling for the logout container */
+    .logout-container {
+    background-color: #F5F5DC;
+    padding: 40px 30px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    max-width: 450px;
+    width: 50%;
+    transform: translateY(0);
+    transition: transform 0.3s ease;
+
+    /* Center the container */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    }
+
+    /* Apply a hover effect to make it more interactive */
+    .logout-container:hover {
+        transform: translateY(-10px); 
+    }   
+
+    /* Styling for the heading */
+    #logout h2 {
+        font-size: 2.8rem;
+        color: #333;
+        margin-bottom: 20px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #333;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); 
+    }
+
+    /* Styling for the paragraph */
+    #logout p {
+        font-size: 1.2rem;
+        color: #555;
+        margin-bottom: 30px;
+        line-height: 1.6;
+        font-family: 'Georgia', serif;
+    }
+
+    /* Styling for the logout button */
+    .logout-button {
+        background-color: #e74c3c;
+        color: #fff;
+        padding: 16px 32px;
+        font-size: 1.3rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        width: 100%;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Button hover effect */
+    .logout-button:hover {
+        background-color: #c0392b;
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Button active effect */
+    .logout-button:active {
+        background-color: #d35400;
+        transform: translateY(0);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+</style>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Owned By: Jay Ann Remorosa. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Login, Logout, and Section Management -->
+    <script>
+        // Automatically show login form
+        window.onload = function() {
+            document.getElementById("loginContainer").style.display = "flex";
+        };
+
+        function closeLoginForm() {
+            document.getElementById("loginContainer").style.display = "none";
+        }
+
+        function login() {
+            var email = document.getElementById("email").value;
+            var password = document.getElementById("password").value;
+
+            if (email && password) {
+                // Hide the login form
+                closeLoginForm();
+
+                // Show navigation and all sections
+                document.getElementById("navigation").style.display = "flex";
+                showSection("home"); // Show Home section as default
+            } else {
+                alert("Please enter both email and password.");
+            }
+        }
+
+    function showSection(sectionId) {
+            // Hide all sections first
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => section.style.display = 'none');
+
+            // Show the selected section
+            const selectedSection = document.getElementById(sectionId);
+            selectedSection.style.display = 'block';
+
+            // Optional: Trigger an animation on the section after showing
+            selectedSection.style.animation = 'fadeInUp 1s forwards';
+        }
+
+        function logout() {
+    console.log("Logout function triggered");
+
+    // Hide the Logout section
+    document.getElementById("logout").style.display = "none";
+
+    // Hide navigation and all sections
+    document.getElementById("navigation").style.display = "none";
+    hideAllSections();  // Hide all sections except the login form.
+
+    // Show the login form again (fixed the space issue here)
+    document.getElementById("loginContainer").style.display = "block"; // Make the login container visible
+}
+
+// Assuming `hideAllSections` function looks something like this:
+function hideAllSections() {
+    const sections = document.querySelectorAll('section');  // Select all <section> elements
+    sections.forEach(section => {
+        section.style.display = 'none';  // Hide each section
+    });
+}
+ </script>
+
+</body>
+</html>
+
